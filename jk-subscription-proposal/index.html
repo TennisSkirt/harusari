@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JK Fandom 구독 도입 제안</title>
+<meta name="claude:search" content="JK Fandom 투표 앱에 월정액 구독 2종(프리미엄 월 1,000엔, 로열 월 2,000엔)을 IAP로 도입하자는 사내 제안서입니다. 도입 배경, 경쟁 투표 앱 5개사의 구독 가격, 상품 구성, 메리트, 매출 시뮬레이션, 논의가 필요한 포인트를 한국어와 일본어로 전환해 읽을 수 있습니다. 돌 색 바탕에 벽돌색 강조, 표와 막대그래프 중심의 기획서 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#111111,#f1ede8);
+--mute:light-dark(#5b5650,#b0a89f);--rule:light-dark(#cfcac3,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);
+--brick-ink:light-dark(#ffffff,#171513);--soft:light-dark(#d9d4cd,#2c2824);--bar:light-dark(#8f8880,#6f675f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Schibsted Grotesk","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+html[lang=ja] body{font-family:"Schibsted Grotesk","Noto Sans JP","Noto Sans KR",system-ui,sans-serif}
+html[lang=ko] .ja,html[lang=ja] .ko{display:none!important}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.6vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px);max-width:30ch;margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--ink);max-width:62ch;margin-top:16px}
+.note{font-size:13px;color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;background:var(--ink);color:var(--bg)}
+.top b{font-size:17px;letter-spacing:.01em}
+.lang{display:flex;gap:6px}
+.lang button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--bg);background:transparent;color:var(--bg);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:var(--brick-ink)}
+.lang button:focus-visible,.links a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.status{display:inline-block;font-size:13px;font-weight:700;background:var(--brick);color:var(--brick-ink);padding:3px 10px;border-radius:4px;margin-bottom:16px}
+.hero{background:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:28px}
+.plan{background:var(--panel);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--rule)}
+.plan.royal{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan .name{font-size:15px;font-weight:700;color:var(--brick)}
+.plan.royal .name{color:var(--brick)}
+.plan .price{font-size:clamp(38px,5vw,54px);font-weight:800;line-height:1}
+.plan .price small{font-size:17px;font-weight:500}
+.plan ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:2px;background:var(--brick)}
+.plan .val{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
+.plan.royal .val{border-color:#4a443e}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.fig{padding:16px 18px 6px 0;border-bottom:1px solid var(--rule)}
+.fig strong{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800}
+.fig span{font-size:14px;color:var(--mute)}
+.links{display:flex;gap:8px;overflow-x:auto;padding-block:12px;background:var(--panel);border-block:1px solid var(--rule)}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:10px 14px;border-radius:999px;background:var(--soft);min-height:44px;display:inline-flex;align-items:center}
+section.band:nth-of-type(even){background:var(--panel)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px 40px;align-items:start}
+.point{border-top:2px solid var(--ink);padding-top:12px}
+.point b{color:var(--brick)}
+.chart{display:grid;gap:8px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.row .lab{font-weight:600;overflow-wrap:anywhere}
+.track{position:relative;height:28px}
+.fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0;display:flex;align-items:center;justify-content:flex-end;min-width:2px}
+.fill.hi{background:var(--brick)}
+.track .v{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;white-space:nowrap;padding-left:8px}
+.v.in{transform:translate(-100%,-50%);padding:0 8px 0 0;color:var(--ink)}.fill.hi+.v.in,.fill.hi~.v.in{color:var(--brick-ink)}
+.ref{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.55}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-size:14px}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:800;border-top:2px solid var(--ink)}
+tr.ours td{background:color-mix(in srgb,var(--brick) 12%,transparent)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--soft)}
+.tag.hi{background:var(--brick);color:var(--brick-ink)}
+.issues{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.issues>li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--rule)}
+.issues>li:first-child{border-top:2px solid var(--ink)}
+.issues h3 .tag{margin-left:6px;vertical-align:2px}
+.issues ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;margin-top:10px}
+.step{padding:14px 16px 14px 0;border-top:4px solid var(--bar)}
+.step.now{border-top-color:var(--brick)}
+.step b{display:block;font-size:16px}
+.step span{font-size:14px;color:var(--mute)}
+footer{background:var(--ink);color:var(--bg)}
+footer p{font-size:14px;max-width:none;opacity:.85}
+@media(max-width:700px){.issues>li{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr);font-size:14px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:9px 8px}}
+</style>
+</head>
+<body>
+
+<header class="top band" style="padding-block:10px">
+  <b>JK Fandom</b>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="btn-ko" aria-pressed="true">한국어</button>
+    <button type="button" id="btn-ja" aria-pressed="false">日本語</button>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+ <div class="wrap">
+  <span class="status"><span class="ko">초안 · 사내 검토용 · 2026년 12월 15일</span><span class="ja">ドラフト · 社内検討用 · 2026年12月15日</span></span>
+  <h1><span class="ko">월정액 구독 2종을 IAP로 도입합니다</span><span class="ja">月額サブスク2プランをIAPで導入します</span></h1>
+  <p class="lead"><span class="ko">프리미엄(월 ¥1,000)과 로열(월 ¥2,000). 가입 즉시 STAR 500과 획득 2배로 무과금·소액 결제 유저를 정기 결제로 끌어올립니다. 로열의 광고 제거는 잃는 광고 수익보다 구독료가 커서 흑자입니다. 지금 결정이 필요한 것은 <b>개발 가능 여부</b>와 <b>세부 운영 규칙</b>입니다.</span><span class="ja">プレミアム（月額¥1,000）とロイヤル（月額¥2,000）。加入時のスター500と獲得2倍で、無課金・少額課金ユーザーを定期課金へ引き上げます。ロイヤルの広告非表示は、失う広告収益よりサブスク料金の方が大きく黒字です。今決めるべきことは<b>開発可否</b>と<b>運用ルールの詳細</b>です。</span></p>
+
+  <div class="plans">
+   <article class="plan">
+    <div class="name"><span class="ko">프리미엄</span><span class="ja">プレミアム</span></div>
+    <div class="price">¥1,000<small><span class="ko"> / 월</span><span class="ja"> / 月</span></small></div>
+    <ul>
+     <li><span class="ko">결제할 때마다 STAR 500 즉시 지급 (약 17표)</span><span class="ja">決済ごとにスター500を即時付与（約17票）</span></li>
+     <li><span class="ko">출석 보상·광고 시청 보상 2배</span><span class="ja">出席報酬・広告視聴報酬が2倍</span></li>
+     <li><span class="ko">3개월째부터 매월 STAR +100</span><span class="ja">3カ月目から毎月スター+100</span></li>
+    </ul>
+    <div class="val"><span class="ko">STAR 환산 가치: 라이트 유저 약 ¥820 ~ 헤비 시청자 약 ¥2,750</span><span class="ja">スター換算価値：ライトユーザー約¥820〜ヘビー視聴者約¥2,750</span></div>
+   </article>
+   <article class="plan royal">
+    <div class="name"><span class="ko">로열</span><span class="ja">ロイヤル</span></div>
+    <div class="price">¥2,000<small><span class="ko"> / 월</span><span class="ja"> / 月</span></small></div>
+    <ul>
+     <li><span class="ko">프리미엄 혜택 전부</span><span class="ja">プレミアムの特典すべて</span></li>
+     <li><span class="ko">광고 없이 일일 상한까지 보상 수령 (2배 적용)</span><span class="ja">広告を見ずに1日の上限まで報酬を受取（2倍適用）</span></li>
+     <li><span class="ko">배너 광고 제거</span><span class="ja">バナー広告を非表示</span></li>
+    </ul>
+    <div class="val"><span class="ko">STAR 환산 가치: 약 ¥5,250 (가격의 약 2.6배)</span><span class="ja">スター換算価値：約¥5,250（価格の約2.6倍）</span></div>
+   </article>
+  </div>
+
+  <div class="figs">
+   <div class="fig"><strong>¥300–1,790</strong><span class="ko">경쟁 투표 앱 5개사 7개 플랜의 월 가격</span><span class="ja">競合投票アプリ5社7プランの月額</span></div>
+   <div class="fig"><strong>¥620 &lt; ¥1,400</strong><span class="ko">로열 광고 손실(최대) vs 실수령액(최소)</span><span class="ja">ロイヤルの広告損失（最大）vs 手取り（最小）</span></div>
+   <div class="fig"><strong>+¥8.8<span class="ko">만</span><span class="ja">万</span></strong><span class="ko">기본 시나리오 월 순증 (연 약 ¥106만)</span><span class="ja">基本シナリオの月間純増（年約¥106万）</span></div>
+  </div>
+ </div>
+</section>
+
+<nav class="links band scroll" aria-label="sections" style="padding-block:10px">
+ <a href="#bg"><span class="ko">배경</span><span class="ja">背景</span></a>
+ <a href="#market"><span class="ko">타사 현황</span><span class="ja">競合状況</span></a>
+ <a href="#plan"><span class="ko">상품 구성</span><span class="ja">商品構成</span></a>
+ <a href="#merit"><span class="ko">메리트</span><span class="ja">メリット</span></a>
+ <a href="#sim"><span class="ko">시뮬레이션</span><span class="ja">シミュレーション</span></a>
+ <a href="#issues"><span class="ko">논의 포인트</span><span class="ja">論点</span></a>
+ <a href="#next"><span class="ko">다음 단계</span><span class="ja">次のステップ</span></a>
+</nav>
+
+<!-- 1. Background -->
+<section class="band" id="bg">
+ <div class="wrap grid2">
+  <div>
+   <h2><span class="ko">매출이 투표 이벤트에 따라 최대 12배 출렁입니다</span><span class="ja">売上が投票イベント次第で最大12倍変動しています</span></h2>
+   <p><span class="ko">지금 유료 상품은 STAR 팩(소모성) 하나뿐이라, 큰 투표가 있는 달과 없는 달의 결제액 차이가 최대 약 12배입니다. 매달 일정하게 들어오는 매출 기반이 없습니다.</span><span class="ja">現在の有料商品はスターパック（消耗型）のみで、大型投票がある月とない月の決済額の差は最大約12倍です。毎月安定して入る売上基盤がありません。</span></p>
+   <div class="chart" role="img" aria-label="Monthly IAP revenue June to November 2026">
+    <div class="row"><span class="lab"><span class="ko">6월</span><span class="ja">6月</span></span><div class="track" title="¥344,350 · 90"><div class="fill" style="width:10.9%"></div><span class="v" style="left:10.9%">¥34<span class="ko">만</span><span class="ja">万</span></span></div></div>
+    <div class="row"><span class="lab"><span class="ko">7월</span><span class="ja">7月</span></span><div class="track" title="¥2,692,100 · 616"><div class="fill" style="width:85.2%"></div><span class="v in" style="left:85.2%">¥269<span class="ko">만</span><span class="ja">万</span></span></div></div>
+    <div class="row"><span class="lab"><span class="ko">8월</span><span class="ja">8月</span></span><div class="track" title="¥483,600 · 87"><div class="fill" style="width:15.3%"></div><span class="v" style="left:15.3%">¥48<span class="ko">만</span><span class="ja">万</span></span></div></div>
+    <div class="row"><span class="lab"><span class="ko">9월</span><span class="ja">9月</span></span><div class="track" title="¥272,000 · 84"><div class="fill" style="width:8.6%"></div><span class="v" style="left:8.6%">¥27<span class="ko">만</span><span class="ja">万</span></span></div></div>
+    <div class="row"><span class="lab"><span class="ko">10월</span><span class="ja">10月</span></span><div class="track" title="¥1,907,900 · 379"><div class="fill" style="width:60.4%"></div><span class="v" style="left:60.4%">¥191<span class="ko">만</span><span class="ja">万</span></span></div></div>
+    <div class="row"><span class="lab"><span class="ko">11월</span><span class="ja">11月</span></span><div class="track" title="¥3,159,600 · 628"><div class="fill hi" style="width:100%"></div><span class="v in" style="left:100%">¥316<span class="ko">만</span><span class="ja">万</span></span></div></div>
+   </div>
+   <p class="note" style="margin-top:10px"><span class="ko">2026년 월별 IAP 결제액 (앱 결제 원장, 확정 건, 일본 시간 기준)</span><span class="ja">2026年 月別IAP決済額（アプリ決済台帳、確定分、日本時間基準）</span></p>
+  </div>
+  <div style="display:grid;gap:22px">
+   <div class="point"><h3><span class="ko">무료 유저는 많지만 결제로 이어지지 않습니다</span><span class="ja">無料ユーザーは多いが課金につながっていません</span></h3>
+    <p><span class="ko">11월 광고로 재화를 모은 유저는 <b>7,544명</b>, 결제 유저는 <b>628명</b>입니다. 광고를 매일 열심히 보는 유저가 처음 결제할 만한 "입구 상품"이 없습니다.</span><span class="ja">11月に広告で通貨を集めたユーザーは<b>7,544人</b>、課金ユーザーは<b>628人</b>です。毎日熱心に広告を見るユーザーが初めて課金するような「入口商品」がありません。</span></p></div>
+   <div class="point"><h3><span class="ko">매출이 소수 고액 유저에게 쏠려 있습니다</span><span class="ja">売上が少数の高額ユーザーに偏っています</span></h3>
+    <p><span class="ko">11월 1만엔 이상 결제한 <b>60명</b>이 매출의 <b>69%</b>를 차지합니다. 중간 결제층을 넓혀야 합니다.</span><span class="ja">11月に1万円以上課金した<b>60人</b>が売上の<b>69%</b>を占めています。中間課金層を広げる必要があります。</span></p></div>
+   <div class="point"><h3><span class="ko">경쟁 투표 앱은 이미 모두 구독을 운영합니다</span><span class="ja">競合投票アプリはすでに全社サブスクを運営しています</span></h3>
+    <p><span class="ko">조사한 5개사 전부가 IAP 기반 월정액 구독을 판매 중입니다. 구독은 이제 투표 앱의 표준 상품입니다.</span><span class="ja">調査した5社すべてがIAPによる月額サブスクを販売中です。サブスクはもはや投票アプリの標準商品です。</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2. Market -->
+<section class="band" id="market">
+ <div class="wrap">
+  <h2><span class="ko">경쟁사는 월 ¥300~1,790, 우리 안은 가격대 상단에 위치합니다</span><span class="ja">競合は月額¥300〜1,790、当社案は価格帯の上位に位置します</span></h2>
+  <p><span class="ko">우리 가격이 높은 대신 STAR 500 즉시 지급(800엔 팩과 같은 양)과 획득 2배를 함께 묶어 가치로 정당화합니다.</span><span class="ja">価格が高い分、スター500の即時付与（800円パックと同量）と獲得2倍をセットにし、価値で正当化します。</span></p>
+  <div class="grid2" style="margin-top:18px">
+   <div>
+    <div class="chart" role="img" aria-label="Monthly subscription prices of competitors and JK Fandom">
+     <div class="row"><span class="lab">STARDOM Lite</span><div class="track"><div class="fill" style="width:15%"></div><span class="v" style="left:15%">¥300</span></div></div>
+     <div class="row"><span class="lab"><span class="ko">최애돌</span><span class="ja">最愛ドル</span></span><div class="track"><div class="fill" style="width:18.5%"></div><span class="v" style="left:18.5%">¥370</span></div></div>
+     <div class="row"><span class="lab">MY1PICK</span><div class="track"><div class="fill" style="width:25%"></div><span class="v" style="left:25%">¥500</span></div></div>
+     <div class="row"><span class="lab">STARDOM Plus</span><div class="track"><div class="fill" style="width:30%"></div><span class="v" style="left:30%">¥600</span></div></div>
+     <div class="row"><span class="lab">Rematch Premium</span><div class="track"><div class="fill" style="width:44.5%"></div><span class="v" style="left:44.5%">¥890</span></div></div>
+     <div class="row"><span class="lab">IDOLCHAMP</span><div class="track"><div class="fill" style="width:48%"></div><span class="v" style="left:48%">¥960</span></div></div>
+     <div class="row"><span class="lab"><b><span class="ko">JK 프리미엄</span><span class="ja">JK プレミアム</span></b></span><div class="track"><div class="fill hi" style="width:50%"></div><span class="v" style="left:50%">¥1,000</span></div></div>
+     <div class="row"><span class="lab">Rematch Royal</span><div class="track"><div class="fill" style="width:89.5%"></div><span class="v in" style="left:89.5%">¥1,790</span></div></div>
+     <div class="row"><span class="lab"><b><span class="ko">JK 로열</span><span class="ja">JK ロイヤル</span></b></span><div class="track"><div class="fill hi" style="width:100%"></div><span class="v in" style="left:100%">¥2,000</span></div></div>
+    </div>
+    <p class="note" style="margin-top:10px"><span class="ko">일본 iOS 표시 월 가격 기준. Star Rematch는 실기기 표시 가격(App Store 표시와 차이 있음).</span><span class="ja">日本iOSの表示月額基準。Star Rematchは実機表示価格（App Store表示と差異あり）。</span></p>
+   </div>
+   <div class="scroll">
+    <table>
+     <thead><tr><th><span class="ko">서비스</span><span class="ja">サービス</span></th><th><span class="ko">모델</span><span class="ja">モデル</span></th><th><span class="ko">핵심 혜택</span><span class="ja">主な特典</span></th></tr></thead>
+     <tbody>
+      <tr><td><span class="ko">최애돌</span><span class="ja">最愛ドル</span></td><td><span class="ko">매일 지급</span><span class="ja">デイリー報酬</span></td><td><span class="ko">매일 하트 1,000, 배너 제거, 신규 7일 무료</span><span class="ja">毎日ハート1,000、バナー非表示、新規7日間無料</span></td></tr>
+      <tr><td>IDOLCHAMP</td><td><span class="ko">월 일괄·할인</span><span class="ja">割安定期購入</span></td><td><span class="ko">매월 루비 1,400 (일반 구매 대비 약 36% 저렴), 3회 연속 갱신 보너스</span><span class="ja">毎月ルビー1,400（通常購入比約36%割安）、3回連続更新ボーナス</span></td></tr>
+      <tr><td>STARDOM</td><td><span class="ko">획득 배율</span><span class="ja">獲得倍率アップ</span></td><td><span class="ko">Plus는 획득량 3배, Lite·Plus 2단</span><span class="ja">Plusは獲得量3倍、Lite・Plusの2段階</span></td></tr>
+      <tr><td>MY1PICK</td><td><span class="ko">광고 시청 단축</span><span class="ja">広告視聴効率化</span></td><td><span class="ko">광고 15회분을 1회로, 연속 구독 보너스</span><span class="ja">広告15回分を1回で、継続ボーナス</span></td></tr>
+      <tr><td>Star Rematch</td><td><span class="ko">2단·첫 달 할인</span><span class="ja">2段階・初月割引</span></td><td><span class="ko">첫 달 ¥490/¥990, 로열은 광고 없이 충전, 7일·6개월 단건권</span><span class="ja">初月¥490/¥990、ロイヤルは広告なしチャージ、7日・6カ月の買い切り</span></td></tr>
+      <tr class="ours"><td><b>JK Fandom</b></td><td><span class="ko">일괄 + 배율 + 광고 제거</span><span class="ja">一括＋倍率＋広告非表示</span></td><td><span class="ko">IDOLCHAMP·STARDOM·Rematch 로열의 장점을 조합</span><span class="ja">IDOLCHAMP・STARDOM・Rematchロイヤルの長所を組み合わせ</span></td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+  <p class="note" style="margin-top:14px"><span class="ko">출처: 사내 「경쟁 서브스크립션 조사」(2026.12.10, 공개 정보 기준). 5개사 모두 IAP, 웹 정기결제는 확인되지 않음.</span><span class="ja">出典：社内「競合サブスクリプション調査」（2026.12.10、公開情報ベース）。5社ともアプリ内課金、Web定期決済は未確認。</span></p>
+ </div>
+</section>
+
+<!-- 3. Plan -->
+<section class="band" id="plan">
+ <div class="wrap">
+  <h2><span class="ko">2단 구성: 프리미엄은 "더 많이", 로열은 "광고 없이 더 많이"</span><span class="ja">2段階構成：プレミアムは「もっと多く」、ロイヤルは「広告なしでもっと多く」</span></h2>
+  <div class="scroll">
+   <table style="min-width:560px">
+    <thead><tr><th><span class="ko">항목</span><span class="ja">項目</span></th><th><span class="ko">프리미엄 ¥1,000/월</span><span class="ja">プレミアム ¥1,000/月</span></th><th><span class="ko">로열 ¥2,000/월</span><span class="ja">ロイヤル ¥2,000/月</span></th></tr></thead>
+    <tbody>
+     <tr><td><span class="ko">결제 시 지급</span><span class="ja">決済時の付与</span></td><td><span class="ko">STAR 500 일괄 지급</span><span class="ja">スター500を一括付与</span></td><td><span class="ko">STAR 500 일괄 지급</span><span class="ja">スター500を一括付与</span></td></tr>
+     <tr><td><span class="ko">획득 보너스</span><span class="ja">獲得ボーナス</span></td><td><span class="ko">출석·광고 시청 보상 2배</span><span class="ja">出席・広告視聴報酬2倍</span></td><td><span class="ko">출석·광고 시청 보상 2배</span><span class="ja">出席・広告視聴報酬2倍</span></td></tr>
+     <tr><td><span class="ko">광고</span><span class="ja">広告</span></td><td><span class="ko">기존과 같이 시청</span><span class="ja">従来どおり視聴</span></td><td><span class="ko">광고 없이 일일 상한까지 수령, 배너 제거</span><span class="ja">広告なしで1日の上限まで受取、バナー非表示</span></td></tr>
+     <tr><td><span class="ko">연속 구독 보너스</span><span class="ja">継続ボーナス</span></td><td><span class="ko">3개월째부터 매월 STAR +100</span><span class="ja">3カ月目から毎月スター+100</span></td><td><span class="ko">3개월째부터 매월 STAR +100</span><span class="ja">3カ月目から毎月スター+100</span></td></tr>
+     <tr><td><span class="ko">첫 달 할인·무료 체험</span><span class="ja">初月割引・無料体験</span></td><td><span class="ko">없음</span><span class="ja">なし</span></td><td><span class="ko">없음</span><span class="ja">なし</span></td></tr>
+     <tr><td><span class="ko">결제</span><span class="ja">決済</span></td><td><span class="ko">IAP 월 자동갱신</span><span class="ja">IAP 月額自動更新</span></td><td><span class="ko">IAP 월 자동갱신</span><span class="ja">IAP 月額自動更新</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+   <div class="point"><h3><span class="ko">2배 적용 범위</span><span class="ja">2倍の適用範囲</span></h3>
+    <p><span class="ko"><b>적용</b>: 출석 보상, 광고 시청으로 받는 포인트<br><b>제외</b>: 광고 보고 투표, 오퍼월, 좋아요 등 기타 미션, 이벤트·푸시·운영 지급, 구매 STAR의 보너스</span><span class="ja"><b>適用</b>：出席報酬、広告視聴で獲得するポイント<br><b>対象外</b>：広告視聴投票、オファーウォール、いいね等その他ミッション、イベント・プッシュ・運営付与、購入スターのボーナス</span></p>
+    <p class="note"><span class="ko">오퍼월은 1회 평균 약 3,000 HEART가 나오는 최대 획득원이라 제외하지 않으면 재화가 급증합니다.</span><span class="ja">オファーウォールは1回平均約3,000ハートの最大の獲得源のため、除外しないと通貨が急増します。</span></p></div>
+   <div class="point"><h3><span class="ko">첫 달 할인을 하지 않는 이유</span><span class="ja">初月割引を行わない理由</span></h3>
+    <p><span class="ko">결제 즉시 STAR 500을 주는 상품이라, 할인까지 하면 "첫 달만 받고 해지"가 늘어납니다. 대신 3개월째부터의 연속 보너스로 유지 동기를 만듭니다.</span><span class="ja">決済直後にスター500を付与する商品のため、割引まで行うと「初月だけ受け取って解約」が増えます。代わりに3カ月目からの継続ボーナスで継続の動機を作ります。</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4. Merit -->
+<section class="band" id="merit">
+ <div class="wrap">
+  <h2><span class="ko">유저는 이득을 느끼고, 회사는 정기 매출과 흑자 구조를 얻습니다</span><span class="ja">ユーザーはお得を感じ、会社は定期売上と黒字構造を得ます</span></h2>
+  <div class="grid2">
+   <div>
+    <h3><span class="ko">가격 대비 체감 가치 (STAR 환산)</span><span class="ja">価格に対する体感価値（スター換算）</span></h3>
+    <div class="chart" role="img" aria-label="Value ratio by user type">
+     <div class="row"><span class="lab"><span class="ko">프리미엄·라이트</span><span class="ja">プレミアム・ライト</span></span><div class="track"><div class="fill" style="width:26.7%"></div><span class="ref" style="left:33.3%"></span><span class="v" style="left:34%">0.8<span class="ko">배</span><span class="ja">倍</span> · ¥820</span></div></div>
+     <div class="row"><span class="lab"><span class="ko">프리미엄·평균</span><span class="ja">プレミアム・平均</span></span><div class="track"><div class="fill" style="width:33.3%"></div><span class="ref" style="left:33.3%"></span><span class="v" style="left:34%">1.0<span class="ko">배</span><span class="ja">倍</span> · ¥980</span></div></div>
+     <div class="row"><span class="lab"><span class="ko">프리미엄·헤비</span><span class="ja">プレミアム・ヘビー</span></span><div class="track"><div class="fill hi" style="width:93.3%"></div><span class="ref" style="left:33.3%"></span><span class="v in" style="left:93.3%">2.8<span class="ko">배</span><span class="ja">倍</span> · ¥2,750</span></div></div>
+     <div class="row"><span class="lab"><span class="ko">로열·전원</span><span class="ja">ロイヤル・全員</span></span><div class="track"><div class="fill hi" style="width:86.7%"></div><span class="ref" style="left:33.3%"></span><span class="v in" style="left:86.7%">2.6<span class="ko">배</span><span class="ja">倍</span> · ¥5,250</span></div></div>
+    </div>
+    <p class="note" style="margin-top:10px"><span class="ko">점선 = 가격과 같은 가치(1.0배). 1표 = STAR 30 = 약 ¥45로 환산. 라이트·평균·헤비는 11월 광고 시청 횟수(월 18회·89회·833회) 기준. 로열은 현재 광고 상한(하루 약 33회) 기준 추정.</span><span class="ja">点線＝価格と同じ価値（1.0倍）。1票＝スター30＝約¥45で換算。ライト・平均・ヘビーは11月の広告視聴回数（月18回・89回・833回）基準。ロイヤルは現在の広告上限（1日約33回）基準の推定。</span></p>
+   </div>
+   <div style="display:grid;gap:20px">
+    <div class="point"><h3><span class="ko">중간 결제층 업셀</span><span class="ja">中間課金層へのアップセル</span></h3>
+     <p><span class="ko">STAR 500은 800엔 팩과 같은 양이라 "800엔 팩 + ¥200으로 한 달간 2배"로 설명됩니다. 500엔·800엔 팩 구매자는 월 약 <b>225명</b>(10~11월 평균)입니다.</span><span class="ja">スター500は800円パックと同量のため「800円パック＋¥200で1カ月2倍」と訴求できます。500円・800円パックの購入者は月約<b>225人</b>（10〜11月平均）です。</span></p></div>
+    <div class="point"><h3><span class="ko">광고 유저의 첫 결제 입구</span><span class="ja">広告ユーザーの初課金の入口</span></h3>
+     <p><span class="ko">광고를 월 300회 이상 보는 유저 <b>526명</b>에게 로열은 "시간 절약 + 보상 2배"라는 분명한 이유가 됩니다.</span><span class="ja">広告を月300回以上見るユーザー<b>526人</b>にとって、ロイヤルは「時間の節約＋報酬2倍」という明確な理由になります。</span></p></div>
+    <div class="point"><h3><span class="ko">광고 제거해도 흑자</span><span class="ja">広告非表示でも黒字</span></h3>
+     <p><span class="ko">광고 1회 수익은 약 ¥0.62. 가장 많이 보는 유저(월 998회)도 약 ¥620으로, 로열 실수령(¥1,400~1,700)보다 작습니다. 광고 단가가 지금의 약 2.3배가 되어야 손익분기입니다.</span><span class="ja">広告1回あたりの収益は約¥0.62。最も多く見るユーザー（月998回）でも約¥620で、ロイヤルの手取り（¥1,400〜1,700）より小さいです。広告単価が現在の約2.3倍になって初めて損益分岐です。</span></p></div>
+    <div class="point"><h3><span class="ko">매일 접속과 정기 매출</span><span class="ja">毎日のアクセスと定期売上</span></h3>
+     <p><span class="ko">출석·광고 2배는 매일 들어올 이유가 되고, 자동갱신은 이벤트가 없는 달에도 매출을 만듭니다.</span><span class="ja">出席・広告2倍は毎日訪れる理由になり、自動更新はイベントのない月にも売上を生みます。</span></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 5. Simulation -->
+<section class="band" id="sim">
+ <div class="wrap">
+  <h2><span class="ko">기본 시나리오 월 약 ¥8.8만 순증, 핵심 가치는 안정 매출과 첫 결제 전환</span><span class="ja">基本シナリオで月約¥8.8万の純増、核心は安定売上と初課金への転換</span></h2>
+  <p><span class="ko">정착 후 유지 구독자 수로 계산했습니다. 구독 매출은 11월 IAP 결제액(¥316만)의 약 2~9% 규모라, 단기 매출보다 <b>이벤트 없는 달의 바닥 매출</b>과 <b>무과금 유저의 결제 전환</b>이 주된 효과입니다.</span><span class="ja">定着後の継続サブスク会員数で試算しました。サブスク売上は11月のIAP決済額（¥316万）の約2〜9%規模で、短期売上よりも<b>イベントのない月の底上げ</b>と<b>無課金ユーザーの課金転換</b>が主な効果です。</span></p>
+  <div class="grid2" style="margin-top:16px">
+   <div class="scroll">
+    <table style="min-width:460px">
+     <thead><tr><th><span class="ko">월간</span><span class="ja">月間</span></th><th class="num"><span class="ko">보수</span><span class="ja">保守</span></th><th class="num"><span class="ko">기본</span><span class="ja">基本</span></th><th class="num"><span class="ko">낙관</span><span class="ja">楽観</span></th></tr></thead>
+     <tbody>
+      <tr><td><span class="ko">프리미엄 구독자</span><span class="ja">プレミアム会員</span></td><td class="num">40</td><td class="num">80</td><td class="num">150</td></tr>
+      <tr><td><span class="ko">로열 구독자</span><span class="ja">ロイヤル会員</span></td><td class="num">15</td><td class="num">30</td><td class="num">60</td></tr>
+      <tr><td><span class="ko">구독 매출 (총액)</span><span class="ja">サブスク売上（総額）</span></td><td class="num">¥70,000</td><td class="num">¥140,000</td><td class="num">¥270,000</td></tr>
+      <tr><td><span class="ko">스토어 수수료 차감 후 (약 80%)</span><span class="ja">ストア手数料控除後（約80%）</span></td><td class="num">¥56,000</td><td class="num">¥112,000</td><td class="num">¥216,000</td></tr>
+      <tr><td><span class="ko">로열 광고 손실 (1인 ¥400)</span><span class="ja">ロイヤル広告損失（1人¥400）</span></td><td class="num">−¥6,000</td><td class="num">−¥12,000</td><td class="num">−¥24,000</td></tr>
+      <tr><td><span class="ko">1,500엔 팩 감소 (20·10·5명)</span><span class="ja">1,500円パック減少（20・10・5人）</span></td><td class="num">−¥24,000</td><td class="num">−¥12,000</td><td class="num">−¥6,000</td></tr>
+      <tr class="total"><td><span class="ko">월 순증</span><span class="ja">月間純増</span></td><td class="num">¥26,000</td><td class="num">¥88,000</td><td class="num">¥186,000</td></tr>
+      <tr><td><span class="ko">연간 환산</span><span class="ja">年間換算</span></td><td class="num">¥31<span class="ko">만</span><span class="ja">万</span></td><td class="num">¥106<span class="ko">만</span><span class="ja">万</span></td><td class="num">¥223<span class="ko">만</span><span class="ja">万</span></td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div>
+    <h3><span class="ko">월 순증</span><span class="ja">月間純増</span></h3>
+    <div class="chart" role="img" aria-label="Monthly net gain by scenario">
+     <div class="row"><span class="lab"><span class="ko">보수</span><span class="ja">保守</span></span><div class="track"><div class="fill" style="width:14%"></div><span class="v" style="left:14%">¥2.6<span class="ko">만</span><span class="ja">万</span></span></div></div>
+     <div class="row"><span class="lab"><span class="ko">기본</span><span class="ja">基本</span></span><div class="track"><div class="fill hi" style="width:47.3%"></div><span class="v" style="left:47.3%">¥8.8<span class="ko">만</span><span class="ja">万</span></span></div></div>
+     <div class="row"><span class="lab"><span class="ko">낙관</span><span class="ja">楽観</span></span><div class="track"><div class="fill" style="width:100%"></div><span class="v in" style="left:100%">¥18.6<span class="ko">만</span><span class="ja">万</span></span></div></div>
+    </div>
+    <h3 style="margin-top:24px"><span class="ko">가정</span><span class="ja">前提</span></h3>
+    <ul style="margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px">
+     <li><span class="ko">프리미엄 기본 80명 = 월 결제 유저 628명의 약 13%</span><span class="ja">プレミアム基本80人＝月間課金ユーザー628人の約13%</span></li>
+     <li><span class="ko">로열 기본 30명 = 광고 월 300회 이상 시청자 526명의 약 6%</span><span class="ja">ロイヤル基本30人＝広告を月300回以上見るユーザー526人の約6%</span></li>
+     <li><span class="ko">수수료: 결제의 약 67%가 구글(15%), 약 33%가 애플(첫해 30%) → 평균 약 20%</span><span class="ja">手数料：決済の約67%がGoogle（15%）、約33%がApple（初年度30%）→ 平均約20%</span></li>
+     <li><span class="ko">1,500엔 팩 구매자(월 약 170명) 일부가 팩 대신 구독만 이용</span><span class="ja">1,500円パック購入者（月約170人）の一部がパックの代わりにサブスクのみ利用</span></li>
+     <li><span class="ko">구독으로 지급하는 STAR는 현금 비용이 아니며, 팩 감소분으로 반영</span><span class="ja">サブスクで付与するスターは現金コストではなく、パック減少分として反映</span></li>
+    </ul>
+   </div>
+  </div>
+  <p class="note" style="margin-top:14px"><span class="ko">데이터: 앱 결제·재화 기록(2026년 6~11월), 광고 수익(Adjust, 11월, $1 = 약 ¥161). 구독자 수는 가정치이며 실적이 아닙니다.</span><span class="ja">データ：アプリ決済・通貨記録（2026年6〜11月）、広告収益（Adjust、11月、$1＝約¥161）。会員数は仮定値であり実績ではありません。</span></p>
+ </div>
+</section>
+
+<!-- 6. Issues -->
+<section class="band" id="issues">
+ <div class="wrap">
+  <h2><span class="ko">결정·확인이 필요한 포인트</span><span class="ja">決定・確認が必要な論点</span></h2>
+  <ol class="issues">
+   <li>
+    <h3><span class="ko">개발 가능 여부와 공수</span><span class="ja">開発可否と工数</span><span class="tag hi"><span class="ko">필수</span><span class="ja">必須</span></span></h3>
+    <div>
+     <p><span class="ko">현재 앱 결제는 소모성 상품만 지원하고, 서버는 구글의 구독 알림을 무시하도록 되어 있습니다. 자동갱신 구독은 새로 개발해야 합니다.</span><span class="ja">現在のアプリ決済は消耗型商品のみ対応で、サーバーはGoogleのサブスク通知を無視する設定です。自動更新サブスクは新規開発が必要です。</span></p>
+     <ul>
+      <li><span class="ko">애플·구글 구독 상품 등록, 영수증 검증, 구매 복원</span><span class="ja">Apple・Googleのサブスク商品登録、レシート検証、購入の復元</span></li>
+      <li><span class="ko">갱신·해지·결제 실패 유예·환불 알림 처리와 구독 상태 관리</span><span class="ja">更新・解約・決済失敗の猶予期間・返金通知の処理とサブスク状態の管理</span></li>
+      <li><span class="ko">2배 적용 로직, 로열의 광고 없는 일괄 수령, 연속 구독 카운트</span><span class="ja">2倍適用ロジック、ロイヤルの広告なし一括受取、継続カウント</span></li>
+      <li><span class="ko">재사용 가능: 유효기간 있는 재화 지급, 예약 지급, 환불 처리 구조</span><span class="ja">再利用可能：有効期限付き通貨付与、予約付与、返金処理の仕組み</span></li>
+     </ul>
+    </div>
+   </li>
+   <li>
+    <h3><span class="ko">결제 수단은 IAP만</span><span class="ja">決済手段はIAPのみ</span><span class="tag"><span class="ko">확정</span><span class="ja">確定</span></span></h3>
+    <div><ul>
+     <li><span class="ko">웹·외부 결제는 도입하지 않습니다.</span><span class="ja">Web・外部決済は導入しません。</span></li>
+     <li><span class="ko">수수료: 애플 첫해 30%, 2년째부터 15% / 구글 15%. 애플 중소기업 프로그램 적용 여부 확인 필요.</span><span class="ja">手数料：Apple初年度30%、2年目以降15%／Google 15%。AppleのSmall Business Program適用可否を要確認。</span></li>
+    </ul></div>
+   </li>
+   <li>
+    <h3><span class="ko">운영 규칙 세부 사항</span><span class="ja">運用ルールの詳細</span><span class="tag"><span class="ko">결정 필요</span><span class="ja">要決定</span></span></h3>
+    <div><ul>
+     <li><span class="ko">로열 수령 방식 → 추천: 버튼 한 번으로 그날 분 일괄 수령 (상한은 현행 광고 상한과 동일)</span><span class="ja">ロイヤルの受取方法 → 推奨：ボタン1回でその日の分を一括受取（上限は現行の広告上限と同じ）</span></li>
+     <li><span class="ko">연속 카운트 → 추천: 3번째 결제부터 지급, 해지 후 재가입 시 리셋, 유예기간 중 유지, 플랜 변경 시 이어서 계산</span><span class="ja">継続カウント → 推奨：3回目の決済から付与、解約後の再加入でリセット、猶予期間中は維持、プラン変更時は引き継ぎ</span></li>
+     <li><span class="ko">월 중간 업그레이드 시 STAR → 추천: 재지급 없이 다음 결제부터 로열 적용</span><span class="ja">月途中のアップグレード時のスター → 推奨：再付与せず次回決済からロイヤル適用</span></li>
+     <li><span class="ko">환불 시 → 추천: 지급한 STAR 회수</span><span class="ja">返金時 → 推奨：付与したスターを回収</span></li>
+     <li><span class="ko">구독자 배지 등 표현 혜택 추가 여부</span><span class="ja">会員バッジなど表示特典の追加可否</span></li>
+    </ul></div>
+   </li>
+   <li>
+    <h3><span class="ko">리스크 모니터링</span><span class="ja">リスクのモニタリング</span><span class="tag"><span class="ko">출시 후</span><span class="ja">リリース後</span></span></h3>
+    <div><ul>
+     <li><span class="ko">1,500엔 팩 판매 추이 (최다 구매 상품, 2개월 338명·약 ¥79만)</span><span class="ja">1,500円パックの販売推移（最多購入商品、2カ月で338人・約¥79万）</span></li>
+     <li><span class="ko">무료 재화 발행량, 1기기 1계정 제한 등 어뷰징 대책</span><span class="ja">無料通貨の発行量、1端末1アカウント制限などの不正対策</span></li>
+     <li><span class="ko">STAR 팩 가격표 정리: 500엔 팩의 1표 단가(약 ¥50)가 150엔 팩(약 ¥45)보다 비쌈</span><span class="ja">スターパック価格表の整理：500円パックの1票単価（約¥50）が150円パック（約¥45）より高い</span></li>
+    </ul></div>
+   </li>
+   <li>
+    <h3><span class="ko">표시·법무 확인</span><span class="ja">表示・法務の確認</span><span class="tag"><span class="ko">출시 전</span><span class="ja">リリース前</span></span></h3>
+    <div><ul>
+     <li><span class="ko">결제 화면에 가격·기간·자동갱신·해지 방법 명시 (스토어 심사, 특정상거래법)</span><span class="ja">決済画面に価格・期間・自動更新・解約方法を明記（ストア審査、特定商取引法）</span></li>
+     <li><span class="ko">유상 재화(STAR)를 구독으로 지급하는 데 따른 회계·자금결제법상 취급 확인</span><span class="ja">有償通貨（スター）をサブスクで付与することの会計・資金決済法上の扱いを確認</span></li>
+    </ul></div>
+   </li>
+  </ol>
+ </div>
+</section>
+
+<!-- 7. Next -->
+<section class="band" id="next">
+ <div class="wrap">
+  <h2><span class="ko">다음 단계: 개발 가능 여부부터 확인합니다</span><span class="ja">次のステップ：まず開発可否を確認します</span></h2>
+  <div class="steps">
+   <div class="step now"><b><span class="ko">개발 확인</span><span class="ja">開発確認</span></b><span class="ko">가능 여부·공수·일정</span><span class="ja">可否・工数・スケジュール</span></div>
+   <div class="step"><b><span class="ko">규칙 확정</span><span class="ja">ルール確定</span></b><span class="ko">운영 규칙·표시 문구</span><span class="ja">運用ルール・表示文言</span></div>
+   <div class="step"><b><span class="ko">스토어 등록</span><span class="ja">ストア登録</span></b><span class="ko">상품 등록·심사</span><span class="ja">商品登録・審査</span></div>
+   <div class="step"><b><span class="ko">출시</span><span class="ja">リリース</span></b><span class="ko">공지·앱 내 배너</span><span class="ja">告知・アプリ内バナー</span></div>
+   <div class="step"><b><span class="ko">1·3개월 리뷰</span><span class="ja">1・3カ月レビュー</span></b><span class="ko">KPI 점검·조정</span><span class="ja">KPI点検・調整</span></div>
+  </div>
+  <p style="margin-top:22px"><b><span class="ko">KPI</span><span class="ja">KPI</span></b> · <span class="ko">플랜별 구독자 수, 2·3개월 유지율, 1,500엔 팩 판매, 출석률·DAU, 광고 시청 횟수, 무료 재화 발행량</span><span class="ja">プラン別会員数、2・3カ月継続率、1,500円パック販売、出席率・DAU、広告視聴回数、無料通貨発行量</span></p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p><span class="ko">JK Fandom 구독 도입 제안 (초안). 수치 출처: 앱 결제·재화 기록(2026년 6~11월), Adjust 광고 수익, 사내 「경쟁 서브스크립션 조사」(2026.12.10). 시뮬레이션의 구독자 수와 광고 손실 단가는 가정치입니다.</span><span class="ja">JK Fandom サブスク導入提案（ドラフト）。数値の出典：アプリ決済・通貨記録（2026年6〜11月）、Adjust広告収益、社内「競合サブスクリプション調査」（2026.12.10）。シミュレーションの会員数と広告損失単価は仮定値です。</span></p>
+ </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const titles = { ko: 'JK Fandom 구독 도입 제안', ja: 'JK Fandom サブスク導入提案' };
+  const bk = document.getElementById('btn-ko');
+  const bj = document.getElementById('btn-ja');
+  const set = (l, save) => {
+    root.lang = l;
+    document.title = titles[l];
+    bk.setAttribute('aria-pressed', String(l === 'ko'));
+    bj.setAttribute('aria-pressed', String(l === 'ja'));
+    if (save) { try { localStorage.setItem('jk-sub-lang', l); } catch (e) {} }
+  };
+  const fromHash = () => (location.hash === '#ja' ? 'ja' : location.hash === '#ko' ? 'ko' : null);
+  let start = fromHash();
+  if (!start) { try { start = localStorage.getItem('jk-sub-lang'); } catch (e) {} }
+  if (start !== 'ko' && start !== 'ja') start = (navigator.language || '').startsWith('ja') ? 'ja' : 'ko';
+  set(start, false);
+  bk.addEventListener('click', () => set('ko', true));
+  bj.addEventListener('click', () => set('ja', true));
+  window.addEventListener('hashchange', () => { const l = fromHash(); if (l) set(l, true); });
+}
+</script>
+</body>
+</html>
