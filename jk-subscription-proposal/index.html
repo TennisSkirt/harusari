@@ -107,6 +107,7 @@ tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
 .wf .t{height:30px}
 .wf .f{position:absolute;top:0;bottom:0;border-radius:4px}
 /* issue cards */
+.g2.iss{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .iss h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .iss .chip{font-size:12px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
@@ -454,13 +455,13 @@ footer p{margin:0;font-size:13px;opacity:.85}
        <tr><td><span class="ko">구독 매출</span><span class="ja">サブスク売上</span></td><td class="num">¥100,200</td><td class="num">¥100,200</td></tr>
        <tr><td><span class="ko">스토어 수수료 15%</span><span class="ja">ストア手数料15%</span></td><td class="num">−¥15,030</td><td class="num">−¥15,030</td></tr>
        <tr><td><span class="ko">VIP 광고 손실</span><span class="ja">VIP広告損失</span></td><td class="num">−¥11,020</td><td class="num">−¥4,560</td></tr>
-       <tr><td><span class="ko">기존 결제 잠식</span><span class="ja">既存課金の減少</span></td><td class="num">−¥21,165</td><td class="num">−¥3,366</td></tr>
+       <tr><td><span class="ko">기존 팩 구매 감소</span><span class="ja">既存課金の減少</span></td><td class="num">−¥21,165</td><td class="num">−¥3,366</td></tr>
        <tr class="tot"><td><span class="ko">월 순증</span><span class="ja">月間純増</span></td><td class="num">¥52,985</td><td class="num"><b class="a">¥77,244</b></td></tr>
       </tbody>
      </table>
     </div>
     <ul class="b" style="margin-top:14px">
-     <li><span class="ko">평상시 달은 원래 결제가 적어서 잠식이 거의 없음 → <b>이벤트 없는 달에 더 많이 남음</b></span><span class="ja">通常月はもともと課金が少なく減少がほぼない → <b>イベントのない月ほど多く残る</b></span></li>
+     <li><span class="ko">평상시 달은 원래 결제가 적어서 팩 구매 감소가 거의 없음 → <b>이벤트 없는 달에 더 많이 남음</b></span><span class="ja">通常月はもともと課金が少なく減少がほぼない → <b>イベントのない月ほど多く残る</b></span></li>
     </ul>
    </div>
   </div>
@@ -493,7 +494,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
   <div class="card" style="margin-top:18px">
    <h3><span class="ko">가정</span><span class="ja">前提</span></h3>
    <ul class="b" style="font-size:14px">
-    <li><span class="ko">기존 결제 잠식: ARENA 가입자 중 기존 소액 결제자 비율 이벤트 달 30% / 평상시 달 5%, 1인 ¥1,200 팩 구매 중단 (수수료 후 ¥1,020). VIP는 헤비 유저 결제율 5% 적용</span><span class="ja">既存課金の減少：ARENA加入者のうち既存の少額課金者の割合をイベント月30%／通常月5%、1人¥1,200のパック購入停止（手数料後¥1,020）。VIPはヘビーユーザーの課金率5%を適用</span></li>
+    <li><span class="ko">기존 팩 구매 감소: ARENA 가입자 중 기존 소액 결제자 비율 이벤트 달 30% / 평상시 달 5%, 1인 ¥1,200 팩 구매 중단 (수수료 후 ¥1,020). VIP는 헤비 유저 결제율 5% 적용</span><span class="ja">既存課金の減少：ARENA加入者のうち既存の少額課金者の割合をイベント月30%／通常月5%、1人¥1,200のパック購入停止（手数料後¥1,020）。VIPはヘビーユーザーの課金率5%を適用</span></li>
     <li><span class="ko">VIP 광고 손실: 1인 이벤트 달 ¥580 / 평상시 달 ¥240 (광고 하루 31회 기준)</span><span class="ja">VIP広告損失：1人あたりイベント月¥580／通常月¥240（広告1日31回基準）</span></li>
     <li><span class="ko">가입자 수는 매달 유지 (해지 미반영), 추가 혜택(배지·쿠폰)은 미포함</span><span class="ja">加入者数は毎月維持（解約は未反映）、追加特典（バッジ・クーポン）は含まない</span></li>
    </ul>
@@ -505,7 +506,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
 <!-- ISSUES -->
 <section class="band" id="issues">
  <div class="wrap">
-  <h2><span class="ko">확인·결정이 필요한 4가지</span><span class="ja">確認・決定が必要な4点</span></h2>
+  <h2><span class="ko">확인·논의가 필요한 3가지</span><span class="ja">確認・議論が必要な3点</span></h2>
   <div class="g2 iss">
    <div class="card">
     <h3><span class="ko">개발 가능 여부</span><span class="ja">開発可否</span><span class="chip hi"><span class="ko">필수</span><span class="ja">必須</span></span></h3>
@@ -523,21 +524,12 @@ footer p{margin:0;font-size:13px;opacity:.85}
      <li><span class="ko">애플 중소기업 프로그램(15%) 적용 여부 확인</span><span class="ja">AppleのSmall Business Program（15%）適用可否を確認</span></li>
     </ul>
    </div>
-   <div class="card">
-    <h3><span class="ko">운영 규칙</span><span class="ja">運用ルール</span><span class="chip"><span class="ko">결정 필요</span><span class="ja">要決定</span></span></h3>
+   <div class="card" style="grid-column:1/-1">
+    <h3><span class="ko">운영 규칙·가격·제공 혜택</span><span class="ja">運用ルール・価格・提供特典</span><span class="chip"><span class="ko">팀 내 논의 필요</span><span class="ja">チーム内で要議論</span></span></h3>
     <ul class="b">
-     <li><span class="ko">VIP: 버튼 한 번으로 그날 분 수령 (상한은 현행과 동일)</span><span class="ja">VIP：ボタン1回でその日の分を受取（上限は現行どおり）</span></li>
-     <li><span class="ko">연속 보너스: 3번째 결제부터 지급 / 재가입 시 리셋 / 플랜 변경 시 유지</span><span class="ja">継続ボーナス：3回目の決済から付与／再加入でリセット／プラン変更は引き継ぎ</span></li>
-     <li><span class="ko">업그레이드 시 STAR 추가 지급 없음, 환불 시 STAR 회수</span><span class="ja">アップグレード時はスター追加付与なし、返金時はスター回収</span></li>
-    </ul>
-   </div>
-   <div class="card">
-    <h3><span class="ko">출시 전후 체크</span><span class="ja">リリース前後のチェック</span><span class="chip"><span class="ko">리스크</span><span class="ja">リスク</span></span></h3>
-    <ul class="b">
-     <li><span class="ko">1,500엔 팩 판매 추이 (최다 구매 상품)</span><span class="ja">1,500円パックの販売推移（最多購入商品）</span></li>
-     <li><span class="ko">광고 단가 상승 시 VIP 마진 축소</span><span class="ja">広告単価が上がるとVIPの利幅が縮小</span></li>
-     <li><span class="ko">결제 화면 표시 의무 (가격·자동갱신·해지 방법)</span><span class="ja">決済画面の表示義務（特商法の最終確認画面：価格・自動更新・解約方法）</span></li>
-     <li><span class="ko">유상 재화(STAR) 지급의 자금결제법상 취급 확인</span><span class="ja">有償通貨（スター）付与の資金決済法上の扱いを確認</span></li>
+     <li><b><span class="ko">가격</span><span class="ja">価格</span></b> <span class="ko">ARENA ¥1,000 / VIP ¥1,800</span><span class="ja">ARENA ¥1,000／VIP ¥1,800</span></li>
+     <li><b><span class="ko">제공 혜택</span><span class="ja">提供特典</span></b> <span class="ko">STAR 500, 보상 2배 적용 범위, 추가 혜택(배지·쿠폰) 채택 여부</span><span class="ja">スター500、報酬2倍の適用範囲、追加特典（バッジ・クーポン）の採否</span></li>
+     <li><b><span class="ko">운영 규칙</span><span class="ja">運用ルール</span></b> <span class="ko">VIP 하루 분 일괄 수령 방식, 연속 보너스 카운트(재가입·플랜 변경 시), 업그레이드·환불 시 STAR 처리</span><span class="ja">VIPの1日分一括受取の方式、継続ボーナスのカウント（再加入・プラン変更時）、アップグレード・返金時のスター処理</span></li>
     </ul>
    </div>
   </div>
