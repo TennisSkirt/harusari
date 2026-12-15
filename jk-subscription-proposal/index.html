@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JK Fandom 구독 도입 제안</title>
-<meta name="claude:search" content="JK Fandom 투표 앱에 월정액 구독 2종(ARENA 월 1,000엔, VIP 월 2,000엔)을 IAP로 도입하자는 사내 제안서입니다. 월별 매출 그래프, 경쟁 5개사 가격 비교, 플랜 비교표, 가치 배율과 광고 손익 차트, 매출 시뮬레이션 폭포 차트, 논의 포인트 카드를 한국어와 일본어로 전환해 볼 수 있습니다. 돌 색 바탕에 벽돌색 강조의 한 장짜리 시각 요약 기획서입니다.">
+<title>JK PASS 도입 제안</title>
+<meta name="claude:search" content="JK Fandom 투표 앱에 월정액 구독 JK PASS(ARENA 월 1,000엔, VIP 월 2,000엔)를 IAP로 도입하자는 사내 제안서입니다. 월별 매출 그래프, 경쟁 5개사 가격 비교, 플랜 비교표, 가치 배율과 광고 손익 차트, 매출 시뮬레이션 폭포 차트, 논의 포인트 카드를 한국어와 일본어로 전환해 볼 수 있습니다. 돌 색 바탕에 벽돌색 강조의 한 장짜리 시각 요약 기획서입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&family=Noto+Sans+JP:wght@400;600;800&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
 /* hero */
-.hero h1{margin:12px 0 22px}
+.hero h1{margin:12px 0 8px}
 .plan{display:flex;flex-direction:column;gap:12px}
 .plan.royal{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plan .nm{font-weight:800;color:var(--brick)}
@@ -128,7 +128,8 @@ footer p{margin:0;font-size:13px;opacity:.85}
 <section class="hero band" id="top">
  <div class="wrap">
   <span class="chip hi"><span class="ko">초안 · 사내 검토용 · 2026.12.15</span><span class="ja">ドラフト・社内検討用・2026.12.15</span></span>
-  <h1><span class="ko">월정액 구독 2종, IAP로 도입 제안</span><span class="ja">月額サブスク2プラン、IAPでの導入提案</span></h1>
+  <h1><span class="ko">JK PASS 도입 제안</span><span class="ja">JK PASS 導入提案</span></h1>
+  <p class="lead"><span class="ko">월정액 구독 2단계 플랜 (ARENA / VIP) · IAP 결제</span><span class="ja">月額サブスク2段階プラン（ARENA / VIP）・IAP決済</span></p>
   <div class="g2">
    <div class="card plan">
     <span class="nm"><span class="ko">ARENA</span><span class="ja">ARENA</span></span>
@@ -488,14 +489,14 @@ footer p{margin:0;font-size:13px;opacity:.85}
 
 <footer class="band">
  <div class="wrap">
-  <p><span class="ko">JK Fandom 구독 도입 제안 (초안)</span><span class="ja">JK Fandom サブスク導入提案（ドラフト）</span></p>
+  <p><span class="ko">JK Fandom · JK PASS 도입 제안 (초안)</span><span class="ja">JK Fandom・JK PASS 導入提案（ドラフト）</span></p>
  </div>
 </footer>
 
 <script>
 {
   const root = document.documentElement;
-  const titles = { ko: 'JK Fandom 구독 도입 제안', ja: 'JK Fandom サブスク導入提案' };
+  const titles = { ko: 'JK PASS 도입 제안', ja: 'JK PASS 導入提案' };
   const bk = document.getElementById('btn-ko');
   const bj = document.getElementById('btn-ja');
   const set = (l, save) => {
