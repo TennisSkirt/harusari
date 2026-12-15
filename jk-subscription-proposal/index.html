@@ -96,6 +96,7 @@ td.c,th.c{text-align:center;width:24%}
 .no{color:var(--mute);font-weight:800}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.comp{min-width:720px}.comp td{vertical-align:top}.comp td.svc{font-weight:800}.comp td.num{font-variant-numeric:normal;font-weight:700}.comp ul.b{gap:4px;font-size:14px}.comp tbody tr:not(:last-child) td{border-bottom:1px solid var(--rule)}.comp td[rowspan]{border-bottom:1px solid var(--rule)}
 /* waterfall */
 .wf .t{height:30px}
 .wf .f{position:absolute;top:0;bottom:0;border-radius:4px}
@@ -148,7 +149,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
    </div>
   </div>
   <div class="kpi">
-   <div><strong>5/5</strong><span class="ko">조사한 경쟁 앱 5개 모두 구독 제공</span><span class="ja">調査した競合5アプリすべてがサブスク提供</span></div>
+   <div><strong><span class="ko">최대 12배</span><span class="ja">最大12倍</span></strong><span class="ko">월 매출 편차 (최고 월 vs 최저 월)</span><span class="ja">月間売上の差（最高月vs最低月）</span></div>
    <div><strong>¥620 &lt; ¥700</strong><span class="ko">로열 1인: 광고 손실 최대 &lt; 추가 ¥1,000의 실수령 최소</span><span class="ja">ロイヤル1人：広告損失（最大）&lt; 差額¥1,000の手取り（最小）</span></div>
    <div><strong>+¥8.8<span class="ko">만</span><span class="ja">万</span>/<span class="ko">월</span><span class="ja">月</span></strong><span class="ko">기본 시나리오 순증 (연 ¥106만)</span><span class="ja">基本シナリオの純増（年¥106万）</span></div>
   </div>
@@ -231,37 +232,83 @@ footer p{margin:0;font-size:13px;opacity:.85}
 <!-- MARKET -->
 <section class="band" id="market">
  <div class="wrap">
-  <h2><span class="ko">경쟁 앱 5개 모두 구독 제공 / 당사안은 가격대 상단</span><span class="ja">競合5アプリはすべてサブスク提供／当社案は価格帯の上位</span></h2>
-  <div class="g2">
-   <div class="card">
-    <h3><span class="ko">월 구독 가격</span><span class="ja">月額料金</span></h3>
-    <div class="rows" role="img" aria-label="Monthly subscription prices">
-     <div class="r"><span class="l">STARDOM Lite</span><div class="t"><div class="f" style="width:15%"></div><span class="v" style="left:15%">¥300</span></div></div>
-     <div class="r"><span class="l"><span class="ko">최애돌</span><span class="ja">最愛ドル</span></span><div class="t"><div class="f" style="width:18.5%"></div><span class="v" style="left:18.5%">¥370</span></div></div>
-     <div class="r"><span class="l">MY1PICK</span><div class="t"><div class="f" style="width:25%"></div><span class="v" style="left:25%">¥500</span></div></div>
-     <div class="r"><span class="l">STARDOM Plus</span><div class="t"><div class="f" style="width:30%"></div><span class="v" style="left:30%">¥600</span></div></div>
-     <div class="r"><span class="l">Star Rematch Premium</span><div class="t"><div class="f" style="width:44.5%"></div><span class="v" style="left:44.5%">¥890</span></div></div>
-     <div class="r"><span class="l">IDOLCHAMP</span><div class="t"><div class="f" style="width:48%"></div><span class="v" style="left:48%">¥960</span></div></div>
-     <div class="r"><span class="l"><b class="a"><span class="ko">JK 프리미엄</span><span class="ja">JK プレミアム</span></b></span><div class="t"><div class="f hi" style="width:50%"></div><span class="v" style="left:50%">¥1,000</span></div></div>
-     <div class="r"><span class="l">Star Rematch Royal</span><div class="t"><div class="f" style="width:89.5%"></div><span class="v in" style="left:89.5%">¥1,790</span></div></div>
-     <div class="r"><span class="l"><b class="a"><span class="ko">JK 로열</span><span class="ja">JK ロイヤル</span></b></span><div class="t"><div class="f hi" style="width:100%"></div><span class="v in" style="left:100%">¥2,000</span></div></div>
-    </div>
-   </div>
-   <div class="card">
-    <h3><span class="ko">경쟁사 혜택 모델과 당사 채택 여부</span><span class="ja">競合の特典モデルと当社の採用状況</span></h3>
-    <table>
-     <tbody>
-      <tr><td><span class="ko">최애돌</span><span class="ja">最愛ドル</span></td><td><span class="chip"><span class="ko">매일 지급</span><span class="ja">デイリー付与</span></span></td><td class="c"><span class="no">–</span></td></tr>
-      <tr><td>IDOLCHAMP</td><td><span class="chip"><span class="ko">월 일괄 지급</span><span class="ja">毎月一括付与</span></span></td><td class="c"><span class="yes">✓</span></td></tr>
-      <tr><td>STARDOM</td><td><span class="chip"><span class="ko">획득 배율</span><span class="ja">獲得倍率</span></span></td><td class="c"><span class="yes">✓</span></td></tr>
-      <tr><td>Star Rematch</td><td><span class="chip"><span class="ko">2개 플랜 + 광고 없이 충전</span><span class="ja">2プラン＋広告なしでチャージ</span></span></td><td class="c"><span class="yes">✓</span></td></tr>
-      <tr><td>MY1PICK</td><td><span class="chip"><span class="ko">광고 횟수 단축</span><span class="ja">必要広告回数の削減</span></span></td><td class="c"><span class="no">–</span></td></tr>
-     </tbody>
-    </table>
-    <p class="note"><span class="ko">✓ = 당사안 채택. 전체 대상 광고 단축은 광고 수익을 직접 줄여 제외, 광고 면제는 로열에만 한정 (실수령으로 보전).</span><span class="ja">✓＝当社案で採用。全員向けの広告短縮は広告収益を直接減らすため除外、広告免除はロイヤル限定（手取りで補填）。</span></p>
-   </div>
+  <h2><span class="ko">경쟁 서비스의 구독 제공 현황</span><span class="ja">競合サービスのサブスク提供状況</span></h2>
+  <div class="card scroll">
+   <table class="comp">
+    <thead><tr>
+     <th><span class="ko">서비스</span><span class="ja">サービス</span></th>
+     <th><span class="ko">플랜</span><span class="ja">プラン</span></th>
+     <th class="num"><span class="ko">월 요금</span><span class="ja">月額</span></th>
+     <th><span class="ko">주요 혜택</span><span class="ja">主な特典</span></th>
+     <th><span class="ko">무료 체험·첫 달 할인</span><span class="ja">無料体験・初月割引</span></th>
+    </tr></thead>
+    <tbody>
+     <tr>
+      <td rowspan="2" class="svc">STARDOM</td>
+      <td>StarPass Lite</td><td class="num">¥300</td>
+      <td><ul class="b">
+       <li><span class="ko">광고 시청 부담 경감</span><span class="ja">広告視聴の負担を軽減</span></li>
+       <li><span class="ko">3개월 연속 가입 시 2배</span><span class="ja">3カ月継続で2倍</span></li>
+      </ul></td>
+      <td rowspan="2"><span class="ko">미확인</span><span class="ja">未確認</span></td>
+     </tr>
+     <tr>
+      <td>StarPass Plus</td><td class="num">¥600</td>
+      <td><ul class="b">
+       <li><span class="ko">실버스타 획득량 3배</span><span class="ja">シルバースター獲得量3倍</span></li>
+       <li><span class="ko">첫 가입 시 골드스타 100개</span><span class="ja">初回加入でゴールドスター100個</span></li>
+      </ul></td>
+     </tr>
+     <tr>
+      <td class="svc"><span class="ko">최애돌</span><span class="ja">最愛ドル</span></td>
+      <td>Daily Pack</td><td class="num">¥370</td>
+      <td><ul class="b">
+       <li><span class="ko">매일 1,000하트 (월 최대 3만)</span><span class="ja">毎日1,000ハート（月最大3万）</span></li>
+       <li><span class="ko">하단 배너 광고 제거</span><span class="ja">下部バナー広告を非表示</span></li>
+       <li><span class="ko">친구 하트 3→4회, 매월 다이아 1개</span><span class="ja">フレンドハート3→4回、毎月ダイヤ1個</span></li>
+      </ul></td>
+      <td><span class="chip"><span class="ko">신규 7일 무료</span><span class="ja">新規7日間無料</span></span></td>
+     </tr>
+     <tr>
+      <td class="svc">MY1PICK</td>
+      <td>ONEPICK PASS</td><td class="num">¥500</td>
+      <td><ul class="b">
+       <li><span class="ko">광고 시청 생략 (15회 → 1회)</span><span class="ja">広告視聴の省略（15回→1回）</span></li>
+       <li><span class="ko">연속 보너스 (첫 달 100 → 3개월째부터 150 골드하트)</span><span class="ja">継続ボーナス（初月100→3カ月目以降150ゴールドハート）</span></li>
+       <li><span class="ko">친구 하트 2배, 회원 한정 이벤트</span><span class="ja">フレンドハート2倍、会員限定イベント</span></li>
+      </ul></td>
+      <td><span class="ko">미확인</span><span class="ja">未確認</span></td>
+     </tr>
+     <tr>
+      <td class="svc">IDOLCHAMP</td>
+      <td>I-CHAM PASS</td><td class="num">¥960</td>
+      <td><ul class="b">
+       <li><span class="ko">매월 루비 1,400개 + 타임 100개</span><span class="ja">毎月ルビー1,400個＋タイム100個</span></li>
+       <li><span class="ko">일반 구매 대비 약 36% 저렴</span><span class="ja">通常購入より約36%割安</span></li>
+       <li><span class="ko">3회 연속 갱신 보너스</span><span class="ja">連続3回更新でボーナス</span></li>
+      </ul></td>
+      <td><span class="ko">미확인</span><span class="ja">未確認</span></td>
+     </tr>
+     <tr>
+      <td rowspan="2" class="svc">Star Rematch</td>
+      <td>Premium</td><td class="num">¥890</td>
+      <td><ul class="b">
+       <li><span class="ko">다이아 월 최대 9,930개</span><span class="ja">ダイヤ月最大9,930個</span></li>
+      </ul></td>
+      <td><span class="chip"><span class="ko">첫 달 ¥490</span><span class="ja">初月¥490</span></span></td>
+     </tr>
+     <tr>
+      <td>Royal</td><td class="num">¥1,790</td>
+      <td><ul class="b">
+       <li><span class="ko">다이아 월 최대 19,620개</span><span class="ja">ダイヤ月最大19,620個</span></li>
+       <li><span class="ko">광고 없이 무료 충전</span><span class="ja">広告なしで無料チャージ</span></li>
+       <li><span class="ko">다이아 구매 15% 할인</span><span class="ja">ダイヤ購入15%割引</span></li>
+      </ul></td>
+      <td><span class="chip"><span class="ko">첫 달 ¥990</span><span class="ja">初月¥990</span></span></td>
+     </tr>
+    </tbody>
+   </table>
   </div>
-  <p class="note"><span class="ko">출처: 사내 「경쟁 서브스크립션 조사」(2026.12.10). Rematch는 실기기 표시 가격.</span><span class="ja">出典：社内「競合サブスクリプション調査」（2026.12.10）。Rematchは実機表示価格。</span></p>
  </div>
 </section>
 
