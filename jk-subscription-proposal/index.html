@@ -86,6 +86,9 @@ section.band:nth-of-type(even) .card{background:var(--bg)}
 .pt td:first-child{white-space:nowrap}.pt td.num{font-variant-numeric:normal}.pt td.num{padding-right:10px}.pt td.num .chip{display:block;width:max-content;margin:4px 0 0 auto}
 .extra{margin-top:18px;padding:14px 16px;border:1.5px dashed var(--rule);border-radius:10px}.extra h3{font-size:14px;margin-bottom:8px}.extra ul.b{font-size:14px;gap:4px}
 .axs{display:grid;gap:18px}.ax table{font-size:14px}.ax td.fx{color:var(--mute)}.ax td.num{font-weight:700;font-variant-numeric:normal}.ax table{table-layout:fixed;min-width:560px}.ax th:nth-child(1){width:26%}.ax th:nth-child(2){width:52%}.ax th:nth-child(3){width:22%}.ax td.num{white-space:normal}
+[data-fk]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.tip{position:fixed;z-index:50;max-width:min(360px,90vw);background:var(--ink);color:var(--bg);font-size:13px;line-height:1.5;padding:8px 11px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 4px 16px rgba(0,0,0,.25)}.tip.on{opacity:1}
+.tip::after{content:"";position:absolute;left:var(--ax,50%);transform:translateX(-50%);border:7px solid transparent;top:100%;border-top-color:var(--ink)}.tip.below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:-2px 0 12px}.legend>span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
 .ref{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.6}
 /* stacked share bars */
@@ -137,12 +140,13 @@ footer p{margin:0;font-size:13px;opacity:.85}
   <span class="chip hi"><span class="ko">초안 · 사내 검토용 · 2026.12.15</span><span class="ja">ドラフト・社内検討用・2026.12.15</span></span>
   <h1><span class="ko">JK PASS 구독형 서비스 도입 제안</span><span class="ja">JK PASS サブスク型サービス導入提案</span></h1>
   <p class="lead"><span class="ko">월정액 구독 2단계 플랜 (ARENA / VIP) · IAP 결제</span><span class="ja">月額サブスク2段階プラン（ARENA / VIP）・IAP決済</span></p>
+  <p class="note"><span class="ko">점선 밑줄 숫자에 마우스를 올리면(휴대폰은 탭) 계산식이 표시됩니다. 전체 계산은 맨 아래 부록 참고</span><span class="ja">点線の下線がある数値にマウスを合わせると（スマホはタップ）計算式が表示されます。全計算は末尾の付録を参照</span></p>
   <div class="g2">
    <div class="card plan">
     <span class="nm"><span class="ko">ARENA</span><span class="ja">ARENA</span></span>
     <span class="pr">¥1,000<small><span class="ko"> /월</span><span class="ja"> /月</span></small></span>
     <ul class="b">
-     <li><span class="ko">매월 STAR 500 (약 17표)</span><span class="ja">毎月スター500（約17票）</span></li>
+     <li><span class="ko">매월 STAR 500 (<span class="fxh" data-fk="STAR 500 ÷ 30 STAR(1표) ≈ 16.7표" data-fj="スター500 ÷ 30スター（1票）≈ 16.7票" tabindex="0">약 17표</span>)</span><span class="ja">毎月スター500（<span class="fxh" data-fk="STAR 500 ÷ 30 STAR(1표) ≈ 16.7표" data-fj="スター500 ÷ 30スター（1票）≈ 16.7票" tabindex="0">約17票</span>）</span></li>
      <li><span class="ko">출석·광고 보상 2배</span><span class="ja">出席・広告報酬2倍</span></li>
      <li><span class="ko">3개월째부터 매월 STAR +100</span><span class="ja">3カ月目から毎月スター+100</span></li>
     </ul>
@@ -168,7 +172,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
    <div class="card">
     <h3><span class="ko">배경</span><span class="ja">背景</span></h3>
     <ul class="b">
-     <li><span class="ko">매출이 투표 이벤트에 크게 좌우됨: 최고 월과 최저 월의 차이가 약 12배</span><span class="ja">売上が投票イベントに大きく左右される：最高月と最低月の差は約12倍</span></li>
+     <li><span class="ko">매출이 투표 이벤트에 크게 좌우됨: 최고 월과 최저 월의 차이가 <span class="fxh" data-fk="11월 ¥3,159,600 ÷ 9월 ¥272,000 ≈ 11.6배" data-fj="11月 ¥3,159,600 ÷ 9月 ¥272,000 ≈ 11.6倍" tabindex="0">약 12배</span></span><span class="ja">売上が投票イベントに大きく左右される：最高月と最低月の差は<span class="fxh" data-fk="11월 ¥3,159,600 ÷ 9월 ¥272,000 ≈ 11.6배" data-fj="11月 ¥3,159,600 ÷ 9月 ¥272,000 ≈ 11.6倍" tabindex="0">約12倍</span></span></li>
      <li><span class="ko">이벤트가 없는 기간에는 매출이 적어 월 매출 계획을 세우기 어려움</span><span class="ja">イベントのない期間は売上が少なく、月次の売上計画が立てにくい</span></li>
      <li><span class="ko">매일 광고를 보는 유저는 많지만 결제로 이어지는 유저는 적음</span><span class="ja">毎日広告を見るユーザーは多いが、課金につながるユーザーは少ない</span></li>
      <li><span class="ko">매출이 소수 고액 유저에 집중돼 이탈 시 영향이 큼</span><span class="ja">売上が少数の高額ユーザーに集中しており、離脱時の影響が大きい</span></li>
@@ -203,15 +207,15 @@ footer p{margin:0;font-size:13px;opacity:.85}
     <div class="card">
      <h3><span class="ko">광고 시청자는 많지만 결제자는 적음 (11월)</span><span class="ja">広告視聴者は多いが課金者は少ない（11月）</span></h3>
      <div class="rows">
-      <div class="r"><span class="l"><span class="ko">광고 시청자</span><span class="ja">広告視聴者</span></span><div class="t"><div class="f" style="width:100%"></div><span class="v in" style="left:100%">7,544<span class="ko">명</span><span class="ja">人</span></span></div></div>
-      <div class="r"><span class="l"><span class="ko">결제자</span><span class="ja">課金者</span></span><div class="t"><div class="f hi" style="width:8.3%"></div><span class="v" style="left:8.3%">628<span class="ko">명</span><span class="ja">人</span></span></div></div>
+      <div class="r"><span class="l"><span class="ko">광고 시청자</span><span class="ja">広告視聴者</span></span><div class="t"><div class="f" style="width:100%"></div><span class="v in" style="left:100%" data-fk="11월에 광고 관련 보상(광고 보상·출석 광고 보너스·광고 투표)을 받은 유저 수" data-fj="11月に広告関連報酬（広告報酬・出席広告ボーナス・広告投票）を受け取ったユーザー数" tabindex="0">7,544<span class="ko">명</span><span class="ja">人</span></span></div></div>
+      <div class="r"><span class="l"><span class="ko">결제자</span><span class="ja">課金者</span></span><div class="t"><div class="f hi" style="width:8.3%"></div><span class="v" style="left:8.3%" data-fk="11월 확정 결제 유저 수" data-fj="11月の確定課金ユーザー数" tabindex="0">628<span class="ko">명</span><span class="ja">人</span></span></div></div>
      </div>
     </div>
     <div class="card">
      <h3><span class="ko">매출은 소수 고액 유저에 집중 (11월)</span><span class="ja">売上は少数の高額ユーザーに集中（11月）</span></h3>
      <div class="share">
-      <div class="sb"><span><span class="ko">유저 수</span><span class="ja">人数</span></span><div class="t"><div class="f hi" style="width:9.6%"></div><span class="v" style="left:9.6%">9.6%</span></div></div>
-      <div class="sb"><span><span class="ko">매출</span><span class="ja">売上</span></span><div class="t"><div class="f hi" style="width:69%"></div><span class="v in" style="left:69%">69%</span></div></div>
+      <div class="sb"><span><span class="ko">유저 수</span><span class="ja">人数</span></span><div class="t"><div class="f hi" style="width:9.6%"></div><span class="v" style="left:9.6%" data-fk="1만엔 이상 결제 60명 ÷ 결제자 628명" data-fj="1万円以上課金60人 ÷ 課金者628人" tabindex="0">9.6%</span></div></div>
+      <div class="sb"><span><span class="ko">매출</span><span class="ja">売上</span></span><div class="t"><div class="f hi" style="width:69%"></div><span class="v in" style="left:69%" data-fk="¥2,188,600 ÷ ¥3,159,600 (11월)" data-fj="¥2,188,600 ÷ ¥3,159,600（11月）" tabindex="0">69%</span></div></div>
      </div>
      <p class="note"><span class="ko">1만엔 이상 결제한 60명 (결제 유저의 약 10%)</span><span class="ja">1万円以上課金した60人（課金ユーザーの約10%）</span></p>
     </div>
@@ -359,13 +363,13 @@ footer p{margin:0;font-size:13px;opacity:.85}
    <h3><span class="ko">① 30일 최대 획득량 (투표 수 환산)</span><span class="ja">① 30日間の最大獲得量（投票数換算）</span></h3>
    <div class="legend"><span><i class="s1"></i><span class="ko">기본 (출석·광고 보상)</span><span class="ja">基本（出席・広告報酬）</span></span><span><i class="s2"></i><span class="ko">2배 추가분</span><span class="ja">2倍の追加分</span></span><span><i class="s3"></i>STAR 500</span></div>
    <div class="rows" role="img" aria-label="Max votes per 30 days">
-    <div class="r"><span class="l"><span class="ko">무료</span><span class="ja">無料</span></span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i></div><span class="v" style="left:38.4%">48<span class="ko">표</span><span class="ja">票</span></span></div></div>
-    <div class="r"><span class="l">ARENA</span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i><i class="s2" style="width:38.4%"></i><i class="s3" style="width:13.6%"></i></div><span class="v" style="left:90.4%">113<span class="ko">표</span><span class="ja">票</span></span></div></div>
-    <div class="r"><span class="l">VIP</span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i><i class="s2" style="width:38.4%"></i><i class="s3" style="width:13.6%"></i></div><span class="v" style="left:90.4%">113<span class="ko">표</span><span class="ja">票</span></span></div></div>
+    <div class="r"><span class="l"><span class="ko">무료</span><span class="ja">無料</span></span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i></div><span class="v" style="left:38.4%" data-fk="(광고 13,500 + 출석 광고 보너스 450 HEART) ÷ 300 + 출석 450 OSHI ÷ 300 = 48표" data-fj="（広告13,500＋出席広告ボーナス450ハート）÷ 300 ＋ 出席450 OSHI ÷ 300 ＝ 48票" tabindex="0">48<span class="ko">표</span><span class="ja">票</span></span></div></div>
+    <div class="r"><span class="l">ARENA</span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i><i class="s2" style="width:38.4%"></i><i class="s3" style="width:13.6%"></i></div><span class="v" style="left:90.4%" data-fk="무료 48표 × 2 + STAR 500 ÷ 30 ≈ 112.7표" data-fj="無料48票 × 2 ＋ スター500 ÷ 30 ≈ 112.7票" tabindex="0">113<span class="ko">표</span><span class="ja">票</span></span></div></div>
+    <div class="r"><span class="l">VIP</span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i><i class="s2" style="width:38.4%"></i><i class="s3" style="width:13.6%"></i></div><span class="v" style="left:90.4%" data-fk="무료 48표 × 2 + STAR 500 ÷ 30 ≈ 112.7표" data-fj="無料48票 × 2 ＋ スター500 ÷ 30 ≈ 112.7票" tabindex="0">113<span class="ko">표</span><span class="ja">票</span></span></div></div>
    </div>
    <ul class="b" style="margin-top:16px">
-    <li><b><span class="ko">무료</span><span class="ja">無料</span></b> <span class="ko">광고 보상 30회 + 출석 + 출석 광고 보너스 = 하루 약 1.6표</span><span class="ja">広告報酬30回＋出席＋出席広告ボーナス＝1日約1.6票</span></li>
-    <li><b>ARENA</b> <span class="ko">보상 2배 + STAR 500 → 무료 대비 약 2.4배 (3개월째부터 +100 STAR)</span><span class="ja">報酬2倍＋スター500 → 無料の約2.4倍（3カ月目から+100スター）</span></li>
+    <li><b><span class="ko">무료</span><span class="ja">無料</span></b> <span class="ko">광고 보상 30회 + 출석 + 출석 광고 보너스 = <span class="fxh" data-fk="48표 ÷ 30일" data-fj="48票 ÷ 30日" tabindex="0">하루 약 1.6표</span></span><span class="ja">広告報酬30回＋出席＋出席広告ボーナス＝<span class="fxh" data-fk="48표 ÷ 30일" data-fj="48票 ÷ 30日" tabindex="0">1日約1.6票</span></span></li>
+    <li><b>ARENA</b> <span class="ko">보상 2배 + STAR 500 → 무료 대비 <span class="fxh" data-fk="113표 ÷ 48표 ≈ 2.35" data-fj="113票 ÷ 48票 ≈ 2.35" tabindex="0">약 2.4배</span> (3개월째부터 +100 STAR)</span><span class="ja">報酬2倍＋スター500 → 無料の<span class="fxh" data-fk="113표 ÷ 48표 ≈ 2.35" data-fj="113票 ÷ 48票 ≈ 2.35" tabindex="0">約2.4倍</span>（3カ月目から+100スター）</span></li>
     <li><b>VIP</b> <span class="ko">같은 양을 광고 0회로 (무료는 하루 광고 31회 필요)</span><span class="ja">同じ量を広告0回で（無料は1日広告31回が必要）</span></li>
    </ul>
    <p class="note"><span class="ko">현재 운영 설정 기준: 광고 보상 15 HEART × 하루 30회, 출석 OSHI 10~40 (10일 주기), 출석 광고 보너스 15 HEART. 300 HEART·300 OSHI·30 STAR = 1표. 11월에 최대치를 채운 유저 실재</span><span class="ja">現行設定：広告報酬15ハート×1日30回、出席OSHI 10〜40（10日周期）、出席広告ボーナス15ハート。300ハート・300 OSHI・30スター＝1票。11月に最大値に達したユーザーあり</span></p>
@@ -377,28 +381,28 @@ footer p{margin:0;font-size:13px;opacity:.85}
      <table class="pt">
       <thead><tr><th></th><th><span class="ko">받는 것</span><span class="ja">受け取れるもの</span></th><th class="num"><span class="ko">가격</span><span class="ja">価格</span></th></tr></thead>
       <tbody>
-       <tr><td><span class="ko">800엔 팩</span><span class="ja">800円パック</span></td><td><span class="ko">STAR 500 (약 17표) + OSHI 50, 1회</span><span class="ja">スター500（約17票）＋OSHI 50、1回</span></td><td class="num">¥800</td></tr>
-       <tr><td><b>ARENA</b></td><td><span class="ko">STAR 500 + 보상 2배 (최대 +48표), 매월</span><span class="ja">スター500＋報酬2倍（最大+48票）、毎月</span></td><td class="num"><b>¥1,000</b><span class="chip hi">+¥200</span></td></tr>
+       <tr><td><span class="ko">800엔 팩</span><span class="ja">800円パック</span></td><td><span class="ko">STAR 500 (<span class="fxh" data-fk="STAR 500 ÷ 30 STAR(1표) ≈ 16.7표" data-fj="スター500 ÷ 30スター（1票）≈ 16.7票" tabindex="0">약 17표</span>) + OSHI 50, 1회</span><span class="ja">スター500（<span class="fxh" data-fk="STAR 500 ÷ 30 STAR(1표) ≈ 16.7표" data-fj="スター500 ÷ 30スター（1票）≈ 16.7票" tabindex="0">約17票</span>）＋OSHI 50、1回</span></td><td class="num">¥800</td></tr>
+       <tr><td><b>ARENA</b></td><td><span class="ko">STAR 500 + 보상 2배 (<span class="fxh" data-fk="보상 2배로 기본 48표만큼 추가 (48 × 2 − 48)" data-fj="報酬2倍で基本48票分を追加（48 × 2 − 48）" tabindex="0">최대 +48표</span>), 매월</span><span class="ja">スター500＋報酬2倍（<span class="fxh" data-fk="보상 2배로 기본 48표만큼 추가 (48 × 2 − 48)" data-fj="報酬2倍で基本48票分を追加（48 × 2 − 48）" tabindex="0">最大+48票</span>）、毎月</span></td><td class="num"><b>¥1,000</b><span class="chip hi">+¥200</span></td></tr>
        <tr><td><b>VIP</b></td><td><span class="ko">ARENA 혜택 + 광고 0회</span><span class="ja">ARENA特典＋広告0回</span></td><td class="num"><b>¥1,800</b><span class="chip">+¥800</span></td></tr>
       </tbody>
      </table>
     </div>
     <ul class="b" style="margin-top:14px">
-     <li><span class="ko">"800엔 팩 살 바에 200엔 더 내고 ARENA" → 업셀 대상 월 약 225명 (500·800엔 팩 구매자)</span><span class="ja">「800円パックを買うなら+200円でARENA」→ アップセル対象は月約225人（500・800円パック購入者）</span></li>
-     <li><span class="ko">VIP의 +¥800 = <b>하루 약 27엔으로 광고 31회(약 15분) 면제</b> (광고 1회 약 0.9엔, 월 약 7.5시간 절약)</span><span class="ja">VIPの+¥800＝<b>1日約27円で広告31回（約15分）を免除</b>（広告1回約0.9円、月約7.5時間の節約）</span></li>
+     <li><span class="ko">"800엔 팩 살 바에 200엔 더 내고 ARENA" → 업셀 대상 <span class="fxh" data-fk="500·800엔 팩 구매자 10~11월 451명 ÷ 2개월" data-fj="500・800円パック購入者 10〜11月 451人 ÷ 2カ月" tabindex="0">월 약 225명</span> (500·800엔 팩 구매자)</span><span class="ja">「800円パックを買うなら+200円でARENA」→ アップセル対象は<span class="fxh" data-fk="500·800엔 팩 구매자 10~11월 451명 ÷ 2개월" data-fj="500・800円パック購入者 10〜11月 451人 ÷ 2カ月" tabindex="0">月約225人</span>（500・800円パック購入者）</span></li>
+     <li><span class="ko">VIP의 +¥800 = <b><span class="fxh" data-fk="¥800 ÷ 30일 ≈ ¥27 / 광고 31회 = 광고 보상 30 + 출석 광고 보너스 1, 1회 약 30초" data-fj="¥800 ÷ 30日 ≈ ¥27／広告31回＝広告報酬30＋出席広告ボーナス1、1回約30秒" tabindex="0">하루 약 27엔으로 광고 31회(약 15분) 면제</span></b> (<span class="fxh" data-fk="¥800 ÷ 930회(31회 × 30일) ≈ ¥0.86 / 15분 × 30일 = 7.5시간" data-fj="¥800 ÷ 930回（31回 × 30日）≈ ¥0.86／15分 × 30日 ＝ 7.5時間" tabindex="0">광고 1회 약 0.9엔, 월 약 7.5시간 절약</span>)</span><span class="ja">VIPの+¥800＝<b><span class="fxh" data-fk="¥800 ÷ 30일 ≈ ¥27 / 광고 31회 = 광고 보상 30 + 출석 광고 보너스 1, 1회 약 30초" data-fj="¥800 ÷ 30日 ≈ ¥27／広告31回＝広告報酬30＋出席広告ボーナス1、1回約30秒" tabindex="0">1日約27円で広告31回（約15分）を免除</span></b>（<span class="fxh" data-fk="¥800 ÷ 930회(31회 × 30일) ≈ ¥0.86 / 15분 × 30일 = 7.5시간" data-fj="¥800 ÷ 930回（31回 × 30日）≈ ¥0.86／15分 × 30日 ＝ 7.5時間" tabindex="0">広告1回約0.9円、月約7.5時間の節約</span>）</span></li>
     </ul>
    </div>
    <div class="card">
     <h3><span class="ko">③ 헤비 유저 1인당 월 수익 (수수료 15% 차감 후)</span><span class="ja">③ ヘビーユーザー1人あたり月間収益（手数料15%控除後）</span></h3>
     <div class="legend"><span><i class="s2"></i><span class="ko">구독 실수령</span><span class="ja">サブスク手取り</span></span><span><i class="s1"></i><span class="ko">광고 수익</span><span class="ja">広告収益</span></span></div>
     <div class="rows" role="img" aria-label="Net revenue per heavy user per month">
-     <div class="r"><span class="l"><span class="ko">ARENA · 이벤트 달</span><span class="ja">ARENA・イベント月</span></span><div class="t"><div class="stk"><i class="s2" style="width:53.1%"></i><i class="s1" style="width:36.3%"></i></div><span class="v" style="left:89.4%">¥1,430</span></div></div>
-     <div class="r"><span class="l"><span class="ko">ARENA · 평상시 달</span><span class="ja">ARENA・通常月</span></span><div class="t"><div class="stk"><i class="s2" style="width:53.1%"></i><i class="s1" style="width:15%"></i></div><span class="v" style="left:68.1%">¥1,090</span></div></div>
-     <div class="r"><span class="l"><span class="ko">VIP · 매달</span><span class="ja">VIP・毎月</span></span><div class="t"><div class="stk"><i class="s2" style="width:95.6%"></i></div><span class="v in" style="left:95.6%;color:var(--brick-ink)">¥1,530</span></div></div>
+     <div class="r"><span class="l"><span class="ko">ARENA · 이벤트 달</span><span class="ja">ARENA・イベント月</span></span><div class="t"><div class="stk"><i class="s2" style="width:53.1%"></i><i class="s1" style="width:36.3%"></i></div><span class="v" style="left:89.4%" data-fk="실수령 ¥1,000 × 0.85 = ¥850 + 광고 930회 × ¥0.62 ≈ ¥580" data-fj="手取り ¥1,000 × 0.85 ＝ ¥850 ＋ 広告930回 × ¥0.62 ≈ ¥580" tabindex="0">¥1,430</span></div></div>
+     <div class="r"><span class="l"><span class="ko">ARENA · 평상시 달</span><span class="ja">ARENA・通常月</span></span><div class="t"><div class="stk"><i class="s2" style="width:53.1%"></i><i class="s1" style="width:15%"></i></div><span class="v" style="left:68.1%" data-fk="실수령 ¥850 + 광고 930회 × ¥0.26 ≈ ¥240" data-fj="手取り ¥850 ＋ 広告930回 × ¥0.26 ≈ ¥240" tabindex="0">¥1,090</span></div></div>
+     <div class="r"><span class="l"><span class="ko">VIP · 매달</span><span class="ja">VIP・毎月</span></span><div class="t"><div class="stk"><i class="s2" style="width:95.6%"></i></div><span class="v in" style="left:95.6%;color:var(--brick-ink)" data-fk="¥1,800 × 0.85 (광고 수익 없음)" data-fj="¥1,800 × 0.85（広告収益なし）" tabindex="0">¥1,530</span></div></div>
     </div>
     <ul class="b" style="margin-top:16px">
-     <li><b>VIP</b> <span class="ko">ARENA 대비 이벤트 달 +¥100, 평상시 달 +¥440 → 어느 달이든 플러스</span><span class="ja">ARENA比でイベント月+¥100、通常月+¥440 → どの月もプラス</span></li>
-     <li><b><span class="ko">고정 수입</span><span class="ja">固定収入</span></b> <span class="ko">이벤트에 따라 출렁이는 광고 수익이 매달 같은 구독 수입으로 바뀜 (기본 시나리오 월 ¥10.0만)</span><span class="ja">イベントで変動する広告収益が、毎月一定のサブスク収入に変わる（基本シナリオ月¥10.0万）</span></li>
+     <li><b>VIP</b> <span class="ko"><span class="fxh" data-fk="¥1,530 − ¥1,430 / ¥1,530 − ¥1,090" data-fj="¥1,530 − ¥1,430／¥1,530 − ¥1,090" tabindex="0">ARENA 대비 이벤트 달 +¥100, 평상시 달 +¥440</span> → 어느 달이든 플러스</span><span class="ja"><span class="fxh" data-fk="¥1,530 − ¥1,430 / ¥1,530 − ¥1,090" data-fj="¥1,530 − ¥1,430／¥1,530 − ¥1,090" tabindex="0">ARENA比でイベント月+¥100、通常月+¥440</span> → どの月もプラス</span></li>
+     <li><b><span class="ko">고정 수입</span><span class="ja">固定収入</span></b> <span class="ko">이벤트에 따라 출렁이는 광고 수익이 매달 같은 구독 수입으로 바뀜 <span class="fxh" data-fk="66명 × ¥1,000 + 19명 × ¥1,800 = ¥100,200" data-fj="66人 × ¥1,000 ＋ 19人 × ¥1,800 ＝ ¥100,200" tabindex="0">(기본 시나리오 월 ¥10.0만)</span></span><span class="ja">イベントで変動する広告収益が、毎月一定のサブスク収入に変わる<span class="fxh" data-fk="66명 × ¥1,000 + 19명 × ¥1,800 = ¥100,200" data-fj="66人 × ¥1,000 ＋ 19人 × ¥1,800 ＝ ¥100,200" tabindex="0">（基本シナリオ月¥10.0万）</span></span></li>
      <li><b>ARENA</b> <span class="ko">광고 수익은 그대로 + 구독 수입 추가, 현금 비용 없음</span><span class="ja">広告収益はそのまま＋サブスク収入が上乗せ、現金コストなし</span></li>
     </ul>
     <p class="note"><span class="ko">헤비 유저 = 광고 하루 31회 시청. 광고 1회: 이벤트 달 ≈ ¥0.62 (11월 평균), 평상시 ≈ ¥0.26 (최근 30일 추정). 수수료 15%. STAR 500·2배분은 무상 지급이라 현금 비용은 없으며, 기존 구매 감소 영향은 시뮬레이션에 반영</span><span class="ja">ヘビーユーザー＝広告を1日31回視聴。広告1回：イベント月≈¥0.62（11月平均）、通常月≈¥0.26（直近30日の推定）。手数料15%。スター500・2倍分は無償付与のため現金コストはなく、既存購入の減少影響は試算に反映</span></p>
@@ -419,8 +423,8 @@ footer p{margin:0;font-size:13px;opacity:.85}
      <table class="pt">
       <thead><tr><th></th><th><span class="ko">후보 (6~11월 월평균)</span><span class="ja">候補（6〜11月の月平均）</span></th><th class="num"><span class="ko">가입률</span><span class="ja">加入率</span><br><small><span class="ko">보수/기본/낙관</span><span class="ja">保守/基本/楽観</span></small></th><th class="num"><span class="ko">기본</span><span class="ja">基本</span></th></tr></thead>
       <tbody>
-       <tr><td><b>ARENA</b></td><td><span class="ko">월 20일 이상 출석 827명</span><span class="ja">月20日以上出席 827人</span></td><td class="num">4 / 8 / 15%</td><td class="num"><b>66<span class="ko">명</span><span class="ja">人</span></b></td></tr>
-       <tr><td><b>VIP</b></td><td><span class="ko">광고 보상을 하루 상한까지 월 20일 이상 273명</span><span class="ja">広告報酬を1日の上限まで月20日以上 273人</span></td><td class="num">3 / 7 / 15%</td><td class="num"><b>19<span class="ko">명</span><span class="ja">人</span></b></td></tr>
+       <tr><td><b>ARENA</b></td><td><span class="ko">월 20일 이상 출석 <span class="fxh" data-fk="6~11월 월평균 (181+1,056+974+778+1,041+932) ÷ 6" data-fj="6〜11月の月平均（181＋1,056＋974＋778＋1,041＋932）÷ 6" tabindex="0">827명</span></span><span class="ja">月20日以上出席 <span class="fxh" data-fk="6~11월 월평균 (181+1,056+974+778+1,041+932) ÷ 6" data-fj="6〜11月の月平均（181＋1,056＋974＋778＋1,041＋932）÷ 6" tabindex="0">827人</span></span></td><td class="num">4 / 8 / 15%</td><td class="num"><b data-fk="827명 × 8% ≈ 66" data-fj="827人 × 8% ≈ 66" tabindex="0">66<span class="ko">명</span><span class="ja">人</span></b></td></tr>
+       <tr><td><b>VIP</b></td><td><span class="ko">광고 보상을 하루 상한까지 월 20일 이상 <span class="fxh" data-fk="6~11월 월평균 (43+415+373+149+339+316) ÷ 6 ≈ 273 (하루 상한: 6~8월 15회, 9월 이후 30회)" data-fj="6〜11月の月平均（43＋415＋373＋149＋339＋316）÷ 6 ≈ 273（1日上限：6〜8月15回、9月以降30回）" tabindex="0">273명</span></span><span class="ja">広告報酬を1日の上限まで月20日以上 <span class="fxh" data-fk="6~11월 월평균 (43+415+373+149+339+316) ÷ 6 ≈ 273 (하루 상한: 6~8월 15회, 9월 이후 30회)" data-fj="6〜11月の月平均（43＋415＋373＋149＋339＋316）÷ 6 ≈ 273（1日上限：6〜8月15回、9月以降30回）" tabindex="0">273人</span></span></td><td class="num">3 / 7 / 15%</td><td class="num"><b data-fk="273명 × 7% ≈ 19" data-fj="273人 × 7% ≈ 19" tabindex="0">19<span class="ko">명</span><span class="ja">人</span></b></td></tr>
       </tbody>
      </table>
     </div>
@@ -435,11 +439,11 @@ footer p{margin:0;font-size:13px;opacity:.85}
      <table>
       <thead><tr><th></th><th class="num"><span class="ko">이벤트 달</span><span class="ja">イベント月</span></th><th class="num"><span class="ko">평상시 달</span><span class="ja">通常月</span></th></tr></thead>
       <tbody>
-       <tr><td><span class="ko">구독 매출</span><span class="ja">サブスク売上</span></td><td class="num">¥100,200</td><td class="num">¥100,200</td></tr>
-       <tr><td><span class="ko">스토어 수수료 15%</span><span class="ja">ストア手数料15%</span></td><td class="num">−¥15,030</td><td class="num">−¥15,030</td></tr>
-       <tr><td><span class="ko">VIP 광고 손실</span><span class="ja">VIP広告損失</span></td><td class="num">−¥11,020</td><td class="num">−¥4,560</td></tr>
-       <tr><td><span class="ko">기존 팩 구매 감소</span><span class="ja">既存課金の減少</span></td><td class="num">−¥21,165</td><td class="num">−¥3,366</td></tr>
-       <tr class="tot"><td><span class="ko">월 순증</span><span class="ja">月間純増</span></td><td class="num">¥52,985</td><td class="num"><b class="a">¥77,244</b></td></tr>
+       <tr><td><span class="ko">구독 매출</span><span class="ja">サブスク売上</span></td><td class="num" data-fk="ARENA 66명 × ¥1,000 + VIP 19명 × ¥1,800" data-fj="ARENA 66人 × ¥1,000 ＋ VIP 19人 × ¥1,800" tabindex="0">¥100,200</td><td class="num" data-fk="ARENA 66명 × ¥1,000 + VIP 19명 × ¥1,800" data-fj="ARENA 66人 × ¥1,000 ＋ VIP 19人 × ¥1,800" tabindex="0">¥100,200</td></tr>
+       <tr><td><span class="ko">스토어 수수료 15%</span><span class="ja">ストア手数料15%</span></td><td class="num" data-fk="¥100,200 × 15%" data-fj="¥100,200 × 15%" tabindex="0">−¥15,030</td><td class="num" data-fk="¥100,200 × 15%" data-fj="¥100,200 × 15%" tabindex="0">−¥15,030</td></tr>
+       <tr><td><span class="ko">VIP 광고 손실</span><span class="ja">VIP広告損失</span></td><td class="num" data-fk="VIP 19명 × 이벤트 달 광고 수익 ¥580" data-fj="VIP 19人 × イベント月の広告収益¥580" tabindex="0">−¥11,020</td><td class="num" data-fk="VIP 19명 × 평상시 달 광고 수익 ¥240" data-fj="VIP 19人 × 通常月の広告収益¥240" tabindex="0">−¥4,560</td></tr>
+       <tr><td><span class="ko">기존 팩 구매 감소</span><span class="ja">既存課金の減少</span></td><td class="num" data-fk="ARENA 66명 × 30% × ¥1,020 + VIP 19명 × 5% × ¥1,020 (¥1,020 = 팩 ¥1,200 × 0.85)" data-fj="ARENA 66人 × 30% × ¥1,020 ＋ VIP 19人 × 5% × ¥1,020（¥1,020＝パック¥1,200 × 0.85）" tabindex="0">−¥21,165</td><td class="num" data-fk="ARENA 66명 × 5% × ¥1,020" data-fj="ARENA 66人 × 5% × ¥1,020" tabindex="0">−¥3,366</td></tr>
+       <tr class="tot"><td><span class="ko">월 순증</span><span class="ja">月間純増</span></td><td class="num" data-fk="¥100,200 − ¥15,030 − ¥11,020 − ¥21,165" data-fj="¥100,200 − ¥15,030 − ¥11,020 − ¥21,165" tabindex="0">¥52,985</td><td class="num" data-fk="¥100,200 − ¥15,030 − ¥4,560 − ¥3,366" data-fj="¥100,200 − ¥15,030 − ¥4,560 − ¥3,366" tabindex="0"><b class="a">¥77,244</b></td></tr>
       </tbody>
      </table>
     </div>
@@ -453,8 +457,8 @@ footer p{margin:0;font-size:13px;opacity:.85}
     <h3><span class="ko">③ 월 결제 매출에 더해지는 구독 매출 (기본)</span><span class="ja">③ 月間課金売上に上乗せされるサブスク売上（基本）</span></h3>
     <div class="legend"><span><i class="s1"></i><span class="ko">기존 결제 매출 (월 평균)</span><span class="ja">既存の課金売上（月平均）</span></span><span><i class="s2"></i><span class="ko">구독 매출</span><span class="ja">サブスク売上</span></span></div>
     <div class="rows" role="img" aria-label="Subscription revenue added to monthly IAP">
-     <div class="r"><span class="l"><span class="ko">이벤트 달</span><span class="ja">イベント月</span></span><div class="t"><div class="stk"><i class="s1" style="width:86.2%"></i><i class="s2" style="width:3.3%"></i></div><span class="v" style="left:89.5%">+4%</span></div></div>
-     <div class="r"><span class="l"><span class="ko">평상시 달</span><span class="ja">通常月</span></span><div class="t"><div class="stk"><i class="s1" style="width:12.2%"></i><i class="s2" style="width:3.3%"></i></div><span class="v" style="left:15.5%"><b class="a">+27%</b></span></div></div>
+     <div class="r"><span class="l"><span class="ko">이벤트 달</span><span class="ja">イベント月</span></span><div class="t"><div class="stk"><i class="s1" style="width:86.2%"></i><i class="s2" style="width:3.3%"></i></div><span class="v" style="left:89.5%" data-fk="구독 매출 ¥100,200 ÷ 7·10·11월 평균 결제 ¥2,586,533" data-fj="サブスク売上¥100,200 ÷ 7・10・11月平均課金¥2,586,533" tabindex="0">+4%</span></div></div>
+     <div class="r"><span class="l"><span class="ko">평상시 달</span><span class="ja">通常月</span></span><div class="t"><div class="stk"><i class="s1" style="width:12.2%"></i><i class="s2" style="width:3.3%"></i></div><span class="v" style="left:15.5%" data-fk="구독 매출 ¥100,200 ÷ 6·8·9월 평균 결제 ¥366,650" data-fj="サブスク売上¥100,200 ÷ 6・8・9月平均課金¥366,650" tabindex="0"><b class="a">+27%</b></span></div></div>
     </div>
     <p class="note"><span class="ko">이벤트 달 = 7·10·11월 평균 ¥259만, 평상시 달 = 6·8·9월 평균 ¥37만. 구독 매출 ¥10.0만</span><span class="ja">イベント月＝7・10・11月平均¥259万、通常月＝6・8・9月平均¥37万。サブスク売上¥10.0万</span></p>
    </div>
@@ -464,10 +468,10 @@ footer p{margin:0;font-size:13px;opacity:.85}
      <table>
       <thead><tr><th></th><th class="num"><span class="ko">보수</span><span class="ja">保守</span></th><th class="num"><span class="ko">기본</span><span class="ja">基本</span></th><th class="num"><span class="ko">낙관</span><span class="ja">楽観</span></th></tr></thead>
       <tbody>
-       <tr><td><span class="ko">ARENA / VIP (명)</span><span class="ja">ARENA / VIP（人）</span></td><td class="num">33 / 8</td><td class="num">66 / 19</td><td class="num">124 / 41</td></tr>
-       <tr><td><span class="ko">월 순증 · 이벤트 달</span><span class="ja">月間純増・イベント月</span></td><td class="num">¥2.5<span class="ko">만</span><span class="ja">万</span></td><td class="num">¥5.3<span class="ko">만</span><span class="ja">万</span></td><td class="num">¥10.4<span class="ko">만</span><span class="ja">万</span></td></tr>
-       <tr><td><span class="ko">월 순증 · 평상시 달</span><span class="ja">月間純増・通常月</span></td><td class="num">¥3.7<span class="ko">만</span><span class="ja">万</span></td><td class="num">¥7.7<span class="ko">만</span><span class="ja">万</span></td><td class="num">¥15.2<span class="ko">만</span><span class="ja">万</span></td></tr>
-       <tr class="tot"><td><span class="ko">연간</span><span class="ja">年間</span></td><td class="num">¥37<span class="ko">만</span><span class="ja">万</span></td><td class="num">¥78<span class="ko">만</span><span class="ja">万</span></td><td class="num">¥154<span class="ko">만</span><span class="ja">万</span></td></tr>
+       <tr><td><span class="ko">ARENA / VIP (명)</span><span class="ja">ARENA / VIP（人）</span></td><td class="num" data-fk="827 × 4% / 273 × 3%" data-fj="827 × 4%／273 × 3%" tabindex="0">33 / 8</td><td class="num" data-fk="827 × 8% / 273 × 7%" data-fj="827 × 8%／273 × 7%" tabindex="0">66 / 19</td><td class="num" data-fk="827 × 15% / 273 × 15%" data-fj="827 × 15%／273 × 15%" tabindex="0">124 / 41</td></tr>
+       <tr><td><span class="ko">월 순증 · 이벤트 달</span><span class="ja">月間純増・イベント月</span></td><td class="num" data-fk="¥47,400 − ¥7,110 − ¥4,640 − ¥10,506 = ¥25,144 (구독 매출 − 수수료 − 광고 손실 − 팩 구매 감소)" data-fj="¥47,400 − ¥7,110 − ¥4,640 − ¥10,506 = ¥25,144（売上 − 手数料 − 広告損失 − パック購入減少）" tabindex="0">¥2.5<span class="ko">만</span><span class="ja">万</span></td><td class="num" data-fk="¥100,200 − ¥15,030 − ¥11,020 − ¥21,165 = ¥52,985 (구독 매출 − 수수료 − 광고 손실 − 팩 구매 감소)" data-fj="¥100,200 − ¥15,030 − ¥11,020 − ¥21,165 = ¥52,985（売上 − 手数料 − 広告損失 − パック購入減少）" tabindex="0">¥5.3<span class="ko">만</span><span class="ja">万</span></td><td class="num" data-fk="¥197,800 − ¥29,670 − ¥23,780 − ¥40,035 = ¥104,315 (구독 매출 − 수수료 − 광고 손실 − 팩 구매 감소)" data-fj="¥197,800 − ¥29,670 − ¥23,780 − ¥40,035 = ¥104,315（売上 − 手数料 − 広告損失 − パック購入減少）" tabindex="0">¥10.4<span class="ko">만</span><span class="ja">万</span></td></tr>
+       <tr><td><span class="ko">월 순증 · 평상시 달</span><span class="ja">月間純増・通常月</span></td><td class="num" data-fk="¥47,400 − ¥7,110 − ¥1,920 − ¥1,683 = ¥36,687 (구독 매출 − 수수료 − 광고 손실 − 팩 구매 감소)" data-fj="¥47,400 − ¥7,110 − ¥1,920 − ¥1,683 = ¥36,687（売上 − 手数料 − 広告損失 − パック購入減少）" tabindex="0">¥3.7<span class="ko">만</span><span class="ja">万</span></td><td class="num" data-fk="¥100,200 − ¥15,030 − ¥4,560 − ¥3,366 = ¥77,244 (구독 매출 − 수수료 − 광고 손실 − 팩 구매 감소)" data-fj="¥100,200 − ¥15,030 − ¥4,560 − ¥3,366 = ¥77,244（売上 − 手数料 − 広告損失 − パック購入減少）" tabindex="0">¥7.7<span class="ko">만</span><span class="ja">万</span></td><td class="num" data-fk="¥197,800 − ¥29,670 − ¥9,840 − ¥6,324 = ¥151,966 (구독 매출 − 수수료 − 광고 손실 − 팩 구매 감소)" data-fj="¥197,800 − ¥29,670 − ¥9,840 − ¥6,324 = ¥151,966（売上 − 手数料 − 広告損失 − パック購入減少）" tabindex="0">¥15.2<span class="ko">만</span><span class="ja">万</span></td></tr>
+       <tr class="tot"><td><span class="ko">연간</span><span class="ja">年間</span></td><td class="num" data-fk="(¥25,144 + ¥36,687) × 6개월 (이벤트 달 + 평상시 달)" data-fj="(¥25,144 ＋ ¥36,687) × 6カ月（イベント月＋通常月）" tabindex="0">¥37<span class="ko">만</span><span class="ja">万</span></td><td class="num" data-fk="(¥52,985 + ¥77,244) × 6개월 (이벤트 달 + 평상시 달)" data-fj="(¥52,985 ＋ ¥77,244) × 6カ月（イベント月＋通常月）" tabindex="0">¥78<span class="ko">만</span><span class="ja">万</span></td><td class="num" data-fk="(¥104,315 + ¥151,966) × 6개월 (이벤트 달 + 평상시 달)" data-fj="(¥104,315 ＋ ¥151,966) × 6カ月（イベント月＋通常月）" tabindex="0">¥154<span class="ko">만</span><span class="ja">万</span></td></tr>
       </tbody>
      </table>
     </div>
@@ -660,6 +664,30 @@ footer p{margin:0;font-size:13px;opacity:.85}
   bk.addEventListener('click', () => set('ko', true));
   bj.addEventListener('click', () => set('ja', true));
   window.addEventListener('hashchange', () => { const l = fromHash(); if (l) set(l, true); });
+}
+
+{
+  const tip = document.createElement('div');
+  tip.className = 'tip'; tip.setAttribute('role', 'tooltip');
+  document.body.append(tip);
+  let cur = null;
+  const show = el => {
+    cur = el;
+    tip.textContent = document.documentElement.lang === 'ja' ? el.dataset.fj : el.dataset.fk;
+    tip.classList.add('on');
+    const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+    const x = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, innerWidth - tw - 8));
+    let y = r.top - th - 10; const below = y < 8; if (below) y = r.bottom + 10;
+    tip.classList.toggle('below', below);
+    tip.style.setProperty('--ax', Math.max(12, Math.min(r.left + r.width / 2 - x, tw - 12)) + 'px');
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  const hide = () => { cur = null; tip.classList.remove('on'); };
+  document.addEventListener('mouseover', e => { const el = e.target.closest('[data-fk]'); el ? show(el) : (cur && hide()); });
+  document.addEventListener('focusin', e => { const el = e.target.closest('[data-fk]'); if (el) show(el); });
+  document.addEventListener('focusout', hide);
+  document.addEventListener('click', e => { const el = e.target.closest('[data-fk]'); if (el && el !== cur) show(el); else if (!el) hide(); });
+  addEventListener('scroll', hide, { passive: true });
 }
 </script>
 </body>
