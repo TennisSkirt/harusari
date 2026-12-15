@@ -81,6 +81,10 @@ section.band:nth-of-type(even) .card{background:var(--bg)}
 .t .v{position:absolute;top:50%;transform:translateY(-50%);padding-left:8px;font-size:13px;font-weight:700;white-space:nowrap}
 .t .v.in{transform:translate(-100%,-50%);padding:0 8px 0 0;color:var(--ink)}
 .f.hi~.v.in{color:var(--brick-ink)}.f.dk~.v.in{color:var(--bg)}
+.stk{display:flex;height:100%}.stk i{display:block;height:100%}.stk i:last-child{border-radius:0 4px 4px 0}
+.s1{background:var(--bar)}.s2{background:var(--brick)}.s3{background:var(--ink)}
+.pt td:first-child{white-space:nowrap}.pt td.num{font-variant-numeric:normal}.pt td.num{padding-right:10px}.pt td.num .chip{display:block;width:max-content;margin:4px 0 0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:-2px 0 12px}.legend>span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
 .ref{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.6}
 /* stacked share bars */
 .share{display:grid;gap:10px}
@@ -152,7 +156,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
   </div>
   <div class="kpi">
    <div><strong><span class="ko">최대 12배</span><span class="ja">最大12倍</span></strong><span class="ko">월 매출 편차 (최고 월 vs 최저 월)</span><span class="ja">月間売上の差（最高月vs最低月）</span></div>
-   <div><strong>¥620 &lt; ¥700</strong><span class="ko">VIP 1인: 광고 손실 최대 &lt; 추가 ¥1,000의 실수령 최소</span><span class="ja">VIP1人：広告損失（最大）&lt; 差額¥1,000の手取り（最小）</span></div>
+   <div><strong>48 → 113<span class="ko">표</span><span class="ja">票</span></strong><span class="ko">30일 최대 획득량: 무료 → ARENA</span><span class="ja">30日間の最大獲得量：無料 → ARENA</span></div>
    <div><strong>+¥8.8<span class="ko">만</span><span class="ja">万</span>/<span class="ko">월</span><span class="ja">月</span></strong><span class="ko">기본 시나리오 순증 (연 ¥106만)</span><span class="ja">基本シナリオの純増（年¥106万）</span></div>
   </div>
   <div class="ask"><span class="ko">결정 요청</span><span class="ja">ご判断いただきたい点</span>
@@ -166,7 +170,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
  <a href="#bg"><span class="ko">배경·목적</span><span class="ja">背景・目的</span></a>
  <a href="#market"><span class="ko">경쟁사</span><span class="ja">競合</span></a>
  <a href="#plan"><span class="ko">플랜 구성</span><span class="ja">プラン構成</span></a>
- <a href="#merit"><span class="ko">효과</span><span class="ja">メリット</span></a>
+ <a href="#merit"><span class="ko">가격 근거</span><span class="ja">価格の根拠</span></a>
  <a href="#sim"><span class="ko">시뮬레이션</span><span class="ja">試算</span></a>
  <a href="#issues"><span class="ko">논의 포인트</span><span class="ja">論点</span></a>
 </nav>
@@ -357,33 +361,55 @@ footer p{margin:0;font-size:13px;opacity:.85}
 <!-- MERIT -->
 <section class="band" id="merit">
  <div class="wrap">
-  <h2><span class="ko">유저는 가격 대비 최대 2.8배 가치, 광고 면제분도 손실보다 수입이 큼</span><span class="ja">ユーザーは価格比で最大2.8倍の価値、広告免除分も損失より収入が大きい</span></h2>
-  <div class="g2">
-   <div class="card">
-    <h3><span class="ko">가격 대비 체감 가치 (STAR 환산)</span><span class="ja">価格に対する体感価値（スター換算）</span></h3>
-    <div class="rows" role="img" aria-label="Value ratio by user type">
-     <div class="r"><span class="l"><span class="ko">ARENA · 라이트</span><span class="ja">ARENA・ライト</span></span><div class="t"><div class="f" style="width:26.7%"></div><span class="ref" style="left:33.3%"></span><span class="v" style="left:26.7%">0.8<span class="ko">배</span><span class="ja">倍</span></span></div></div>
-     <div class="r"><span class="l"><span class="ko">ARENA · 평균</span><span class="ja">ARENA・平均</span></span><div class="t"><div class="f" style="width:33.3%"></div><span class="ref" style="left:33.3%"></span><span class="v" style="left:34%">1.0<span class="ko">배</span><span class="ja">倍</span></span></div></div>
-     <div class="r"><span class="l"><span class="ko">ARENA · 헤비</span><span class="ja">ARENA・ヘビー</span></span><div class="t"><div class="f hi" style="width:93.3%"></div><span class="ref" style="left:33.3%"></span><span class="v in" style="left:93.3%">2.8<span class="ko">배</span><span class="ja">倍</span></span></div></div>
-     <div class="r"><span class="l"><span class="ko">VIP (전 유형)</span><span class="ja">VIP（全タイプ）</span></span><div class="t"><div class="f hi" style="width:86.7%"></div><span class="ref" style="left:33.3%"></span><span class="v in" style="left:86.7%">2.6<span class="ko">배</span><span class="ja">倍</span></span></div></div>
-    </div>
-    <p class="note"><span class="ko">점선 = 1.0배(가격과 같은 가치). 1표 ≈ ¥45 환산. 라이트·평균·헤비 = 광고 시청·출석량 기준 유저 유형</span><span class="ja">点線＝1.0倍（価格と同じ価値）。1票≈¥45で換算。ライト・平均・ヘビー＝広告視聴・出席量によるユーザータイプ</span></p>
+  <h2><span class="ko">JK PASS 가격 설계 근거</span><span class="ja">JK PASS 価格設計の根拠</span></h2>
+  <p class="lead"><span class="ko">매일 출석·광고를 모두 소화한 유저를 기준으로, 무료일 때와 구독했을 때 받을 수 있는 양, 그리고 이 가격에서 회사에 남는 수익을 비교했습니다.</span><span class="ja">毎日の出席・広告をすべてこなしたユーザーを基準に、無料時とサブスク加入時に受け取れる量、そしてこの価格で会社に残る収益を比較しました。</span></p>
+  <div class="card">
+   <h3><span class="ko">① 30일 최대 획득량 (투표 수 환산)</span><span class="ja">① 30日間の最大獲得量（投票数換算）</span></h3>
+   <div class="legend"><span><i class="s1"></i><span class="ko">기본 (출석·광고 보상)</span><span class="ja">基本（出席・広告報酬）</span></span><span><i class="s2"></i><span class="ko">2배 추가분</span><span class="ja">2倍の追加分</span></span><span><i class="s3"></i>STAR 500</span></div>
+   <div class="rows" role="img" aria-label="Max votes per 30 days">
+    <div class="r"><span class="l"><span class="ko">무료</span><span class="ja">無料</span></span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i></div><span class="v" style="left:38.4%">48<span class="ko">표</span><span class="ja">票</span></span></div></div>
+    <div class="r"><span class="l">ARENA</span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i><i class="s2" style="width:38.4%"></i><i class="s3" style="width:13.6%"></i></div><span class="v" style="left:90.4%">113<span class="ko">표</span><span class="ja">票</span></span></div></div>
+    <div class="r"><span class="l">VIP</span><div class="t"><div class="stk"><i class="s1" style="width:38.4%"></i><i class="s2" style="width:38.4%"></i><i class="s3" style="width:13.6%"></i></div><span class="v" style="left:90.4%">113<span class="ko">표</span><span class="ja">票</span></span></div></div>
    </div>
-   <div class="card">
-    <h3><span class="ko">VIP 추가분(+¥1,000) 1인당 손익 (월)</span><span class="ja">VIP差額（+¥1,000）1人あたりの損益（月）</span></h3>
-    <div class="rows" role="img" aria-label="Ad revenue lost versus subscription net">
-     <div class="r"><span class="l"><span class="ko">광고 손실 · 헤비 평균</span><span class="ja">広告損失・ヘビー平均</span></span><div class="t"><div class="f" style="width:61.2%"></div><span class="v in" style="left:61.2%">¥520</span></div></div>
-     <div class="r"><span class="l"><span class="ko">광고 손실 · 최대</span><span class="ja">広告損失・最大</span></span><div class="t"><div class="f" style="width:72.9%"></div><span class="v in" style="left:72.9%">¥620</span></div></div>
-     <div class="r"><span class="l"><span class="ko">실수령 · 애플 첫해</span><span class="ja">手取り・Apple初年度</span></span><div class="t"><div class="f hi" style="width:82.4%"></div><span class="v in" style="left:82.4%">¥700</span></div></div>
-     <div class="r"><span class="l"><span class="ko">실수령 · 구글</span><span class="ja">手取り・Google</span></span><div class="t"><div class="f hi" style="width:100%"></div><span class="v in" style="left:100%">¥850</span></div></div>
-    </div>
-    <p class="note"><span class="ko">광고 1회 ≈ ¥0.62 × 최대 월 998회. 여유는 크지 않음 → 광고 단가 모니터링 필요</span><span class="ja">広告1回≈¥0.62×最大月998回。余裕は大きくない → 広告単価のモニタリングが必要</span></p>
-   </div>
+   <ul class="b" style="margin-top:16px">
+    <li><b><span class="ko">무료</span><span class="ja">無料</span></b> <span class="ko">광고 보상 30회 + 출석 + 출석 광고 보너스 = 하루 약 1.6표</span><span class="ja">広告報酬30回＋出席＋出席広告ボーナス＝1日約1.6票</span></li>
+    <li><b>ARENA</b> <span class="ko">보상 2배 + STAR 500 → 무료 대비 약 2.4배 (3개월째부터 +100 STAR)</span><span class="ja">報酬2倍＋スター500 → 無料の約2.4倍（3カ月目から+100スター）</span></li>
+    <li><b>VIP</b> <span class="ko">같은 양을 광고 0회로 (무료는 하루 광고 31회 필요)</span><span class="ja">同じ量を広告0回で（無料は1日広告31回が必要）</span></li>
+   </ul>
+   <p class="note"><span class="ko">현재 운영 설정 기준: 광고 보상 15 HEART × 하루 30회, 출석 OSHI 10~40 (10일 주기), 출석 광고 보너스 15 HEART. 300 HEART·300 OSHI·30 STAR = 1표. 11월에 최대치를 채운 유저 실재</span><span class="ja">現行設定：広告報酬15ハート×1日30回、出席OSHI 10〜40（10日周期）、出席広告ボーナス15ハート。300ハート・300 OSHI・30スター＝1票。11月に最大値に達したユーザーあり</span></p>
   </div>
-  <div class="g3" style="margin-top:18px">
-   <div class="card"><div class="big">225<span class="ko">명</span><span class="ja">人</span></div><p class="note"><span class="ko">업셀 대상: 500·800엔 팩 구매자 (월). 800엔 팩 + ¥200이면 STAR 500 + 보상 2배</span><span class="ja">アップセル対象：500・800円パック購入者（月）。800円パック＋¥200でスター500＋報酬2倍</span></p></div>
-   <div class="card"><div class="big">526<span class="ko">명</span><span class="ja">人</span></div><p class="note"><span class="ko">VIP 후보: 광고를 월 300회 이상 보는 유저</span><span class="ja">VIP候補：広告を月300回以上見るユーザー</span></p></div>
-   <div class="card"><div class="big">¥14<span class="ko">만</span><span class="ja">万</span></div><p class="note"><span class="ko">이벤트 없는 달에도 들어오는 정액 매출 (기본 시나리오). 2배 보너스로 매일 출석 유도</span><span class="ja">イベントのない月も入る定額売上（基本シナリオ）。2倍ボーナスで毎日の出席を促進</span></p></div>
+  <div class="g2" style="margin-top:18px">
+   <div class="card">
+    <h3><span class="ko">② 가격 기준: 800엔 팩 + ¥200</span><span class="ja">② 価格の基準：800円パック＋¥200</span></h3>
+    <div class="scroll">
+     <table class="pt">
+      <thead><tr><th></th><th><span class="ko">받는 것</span><span class="ja">受け取れるもの</span></th><th class="num"><span class="ko">가격</span><span class="ja">価格</span></th></tr></thead>
+      <tbody>
+       <tr><td><span class="ko">800엔 팩</span><span class="ja">800円パック</span></td><td><span class="ko">STAR 500 (약 17표) + OSHI 50, 1회</span><span class="ja">スター500（約17票）＋OSHI 50、1回</span></td><td class="num">¥800</td></tr>
+       <tr><td><b>ARENA</b></td><td><span class="ko">STAR 500 + 보상 2배 (최대 +48표), 매월</span><span class="ja">スター500＋報酬2倍（最大+48票）、毎月</span></td><td class="num"><b>¥1,000</b><span class="chip hi">+¥200</span></td></tr>
+       <tr><td><b>VIP</b></td><td><span class="ko">ARENA 혜택 + 광고 0회</span><span class="ja">ARENA特典＋広告0回</span></td><td class="num"><b>¥2,000</b><span class="chip">+¥1,000</span></td></tr>
+      </tbody>
+     </table>
+    </div>
+    <ul class="b" style="margin-top:14px">
+     <li><span class="ko">"800엔 팩 살 바에 200엔 더 내고 ARENA" → 업셀 대상 월 약 225명 (500·800엔 팩 구매자)</span><span class="ja">「800円パックを買うなら+200円でARENA」→ アップセル対象は月約225人（500・800円パック購入者）</span></li>
+     <li><span class="ko">VIP의 +¥1,000은 하루 광고 31회를 안 보는 시간 값</span><span class="ja">VIPの+¥1,000は1日31回の広告を見ない時間の価値</span></li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3><span class="ko">③ 1인당 월 수익 (수수료 차감 후)</span><span class="ja">③ 1人あたり月間収益（手数料控除後）</span></h3>
+    <div class="rows" role="img" aria-label="Net revenue per user per month">
+     <div class="r"><span class="l"><span class="ko">800엔 팩 1회</span><span class="ja">800円パック1回</span></span><div class="t"><div class="f" style="width:46.7%"></div><span class="v" style="left:46.7%">¥560~680</span></div></div>
+     <div class="r"><span class="l">ARENA</span><div class="t"><div class="f hi" style="width:58.3%"></div><span class="v" style="left:58.3%">¥700~850</span></div></div>
+     <div class="r"><span class="l"><span class="ko">VIP (광고 손실 차감)</span><span class="ja">VIP（広告損失控除）</span></span><div class="t"><div class="f hi" style="width:65%"></div><span class="v" style="left:65%">¥780~1,080</span></div></div>
+    </div>
+    <ul class="b" style="margin-top:16px">
+     <li><b>ARENA</b> <span class="ko">광고 시청은 그대로라 광고 수익 유지, 현금 비용 없음</span><span class="ja">広告視聴はそのままで広告収益を維持、現金コストなし</span></li>
+     <li><b>VIP</b> <span class="ko">광고 손실(최대 월 ¥620)을 빼도 ¥780 이상 남음</span><span class="ja">広告損失（最大月¥620）を引いても¥780以上残る</span></li>
+     <li><b><span class="ko">고정 수입</span><span class="ja">固定収入</span></b> <span class="ko">매월 자동갱신 → 이벤트 없는 달에도 들어옴 (기본 시나리오 월 ¥14만)</span><span class="ja">毎月自動更新 → イベントのない月も入る（基本シナリオ月¥14万）</span></li>
+    </ul>
+    <p class="note"><span class="ko">수수료: 애플 첫해 30% ~ 구글 15%. 광고 1회 ≈ ¥0.62. STAR 500·2배분은 무상 지급이라 현금 비용은 없으며, 기존 구매 감소 영향은 시뮬레이션에 반영</span><span class="ja">手数料：Apple初年度30%〜Google 15%。広告1回≈¥0.62。スター500・2倍分は無償付与のため現金コストはなく、既存購入の減少影響は試算に反映</span></p>
+   </div>
   </div>
  </div>
 </section>
